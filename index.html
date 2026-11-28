@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="이정현 · 백엔드 개발자">
 <meta property="og:description" content="레거시 정상화, 데이터 모델링, AWS 운영, 앱 출시까지 서비스 전체 라이프사이클을 경험한 백엔드 개발자">
-<meta property="og:url" content="https://akdl911215.github.io/">
+<meta property="og:url" content="https://resume.quitmate.co.kr/">
 <meta property="og:locale" content="ko_KR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,12 +77,6 @@
   .nav-name { font-weight: 600; text-decoration: none; margin-right: auto; }
   .nav a.link { text-decoration: none; color: var(--ink-soft); font-size: 0.92rem; }
   .nav a.link:hover { color: var(--pine); }
-  .print-btn {
-    font: inherit; font-size: 0.86rem; color: var(--pine);
-    background: transparent; border: 1px solid var(--pine); border-radius: 999px;
-    padding: 0.2rem 0.8rem; cursor: pointer;
-  }
-  .print-btn:hover { background: var(--pine-wash); }
   @media (max-width: 560px) { .nav a.link { display: none; } }
 
   /* hero */
@@ -218,7 +212,7 @@
     :root { --paper: #fff; --surface: #fff; --ink: #111; --ink-soft: #444; --line: #ccc; --pine: #2E6B5E; --pine-wash: #EEF3F1; }
     @page { size: A4; margin: 14mm 14mm 16mm; }
     body { font-size: 10pt; line-height: 1.6; }
-    .nav, .print-btn { display: none !important; }
+    .nav { display: none !important; }
     .hero { padding: 0 0 1.5rem; }
     .hero h1 { font-size: 20pt; margin-bottom: 1.25rem; }
     .pipeline { margin-bottom: 1.25rem; }
@@ -246,7 +240,6 @@
     <a class="link" href="#experience">경력</a>
     <a class="link" href="#projects">프로젝트</a>
     <a class="link" href="#skills">기술</a>
-    <button class="print-btn" type="button" id="printBtn">PDF로 저장</button>
   </div>
 </nav>
 
@@ -529,7 +522,7 @@
 <footer>
   <div class="wrap">
     <p>함께 이야기하고 싶다면 <a href="mailto:akdl911215@naver.com">akdl911215@naver.com</a>으로 연락해 주세요.</p>
-    <p class="print-only">https://akdl911215.github.io</p>
+    <p class="print-only">https://resume.quitmate.co.kr</p>
   </div>
 </footer>
 
@@ -547,7 +540,7 @@
     items.forEach(function (_, i) { setTimeout(function () { light(i); }, 300 + i * 380); });
   })();
 
-  // PDF: open every detail before printing, restore afterwards.
+  // Printing: open every detail first, restore afterwards.
   (function () {
     var opened = [];
     window.addEventListener('beforeprint', function () {
@@ -557,7 +550,6 @@
     window.addEventListener('afterprint', function () {
       opened.forEach(function (d) { d.open = false; });
     });
-    document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
   })();
 </script>
 </body>
