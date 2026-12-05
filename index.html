@@ -10,546 +10,329 @@
 <meta property="og:description" content="레거시 정상화, 데이터 모델링, AWS 운영, 앱 출시까지 서비스 전체 라이프사이클을 경험한 백엔드 개발자">
 <meta property="og:url" content="https://resume.quitmate.co.kr/">
 <meta property="og:locale" content="ko_KR">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <style>
   :root {
-    --paper: #F4F6F5;
-    --surface: #FFFFFF;
-    --ink: #1A2421;
-    --ink-soft: #4C5A55;
-    --line: #CBD5D1;
-    --pine: #2E6B5E;
-    --pine-wash: #E2ECE8;
-    --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-    --col: 46rem;
+    --bg: #FFFFFF;
+    --ink: #37352F;
+    --soft: #787774;
+    --faint: #E9E9E7;
+    --callout: #F7F6F3;
+    --code-bg: rgba(135,131,120,.15);
+    --code-ink: #C4554D;
+    --accent: #2F6F9F;
+    --sans: "Wanted Sans Variable", "Wanted Sans", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --mono: "SFMono-Regular", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --paper: #141A18;
-      --surface: #1B2320;
-      --ink: #E4EAE7;
-      --ink-soft: #A3B0AB;
-      --line: #34413C;
-      --pine: #7FC1AE;
-      --pine-wash: #22332D;
+      --bg: #191919; --ink: #E6E6E4; --soft: #9B9A97; --faint: #2F2F2F;
+      --callout: #252525; --code-bg: rgba(135,131,120,.2); --code-ink: #E5877F; --accent: #6AAEDB;
     }
   }
-
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 1rem;
-    line-height: 1.75;
-    word-break: keep-all;
-    overflow-wrap: break-word;
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); font-size: 16px; line-height: 1.7;
+    word-break: keep-all; overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
   }
-  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-  a:hover { text-decoration-color: var(--pine); color: var(--pine); }
-  :focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; border-radius: 2px; }
+  a { color: inherit; text-decoration: underline; text-decoration-color: var(--soft); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
   code {
-    font-family: var(--mono);
-    font-size: 0.86em;
-    background: var(--pine-wash);
-    padding: 0.08em 0.38em;
-    border-radius: 3px;
-    white-space: nowrap;
+    font-family: var(--mono); font-size: 0.85em;
+    background: var(--code-bg); color: var(--code-ink);
+    padding: 0.15em 0.4em; border-radius: 4px; white-space: nowrap;
   }
 
-  .wrap { max-width: var(--col); margin: 0 auto; padding: 0 1.5rem; }
+  .page { max-width: 760px; margin: 0 auto; padding: 88px 32px 120px; }
 
-  /* nav */
-  .nav {
-    position: sticky; top: 0; z-index: 10;
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
+  /* title + properties */
+  h1 { font-size: 40px; line-height: 1.2; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .tagline { font-size: 18px; color: var(--soft); margin: 0 0 28px; }
+  .props { display: grid; grid-template-columns: 120px 1fr; gap: 2px 12px; margin: 0 0 28px; font-size: 15px; }
+  .props dt { color: var(--soft); padding: 5px 0; display: flex; align-items: center; gap: 8px; }
+  .props dd { margin: 0; padding: 5px 0; }
+  .props svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.6; flex: none; }
+  hr { border: 0; border-top: 1px solid var(--faint); margin: 0 0 8px; }
+
+  .callout {
+    display: flex; gap: 12px; background: var(--callout); border-radius: 6px;
+    padding: 18px 20px; margin: 28px 0 8px;
   }
-  .nav .wrap { display: flex; align-items: center; gap: 1.25rem; height: 3.5rem; }
-  .nav-name { font-weight: 600; text-decoration: none; margin-right: auto; }
-  .nav a.link { text-decoration: none; color: var(--ink-soft); font-size: 0.92rem; }
-  .nav a.link:hover { color: var(--pine); }
-  @media (max-width: 560px) { .nav a.link { display: none; } }
+  .callout .icon { font-size: 20px; line-height: 1.5; }
+  .callout p { margin: 0 0 10px; }
+  .callout ul { margin: 0; padding-left: 1.2em; }
+  .callout li { margin: 4px 0; }
+  .callout li::marker { color: var(--soft); }
 
-  /* hero */
-  .hero { padding: 5rem 0 3.5rem; }
-  .hero-name { font-size: 1rem; font-weight: 500; color: var(--ink-soft); margin: 0 0 1rem; }
-  .hero h1 {
-    font-size: clamp(2rem, 5.4vw, 3.1rem);
-    line-height: 1.28;
-    letter-spacing: -0.02em;
-    font-weight: 700;
-    margin: 0 0 2.75rem;
-    max-width: 15em;
+  h2 {
+    font-size: 26px; font-weight: 700; margin: 56px 0 12px; padding-bottom: 6px;
+    border-bottom: 1px solid var(--faint); letter-spacing: -0.01em;
   }
+  h3 { font-size: 21px; font-weight: 650; margin: 36px 0 2px; }
+  h4 { font-size: 17px; font-weight: 650; margin: 24px 0 2px; }
+  .meta { color: var(--soft); font-size: 14.5px; margin: 0 0 10px; }
+  .meta b { color: var(--ink); font-weight: 500; }
+  p { margin: 6px 0; }
 
-  /* the one memorable thing: the working pipeline */
-  .pipeline { list-style: none; margin: 0 0 2.75rem; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
-  .pipeline::before {
-    content: ""; position: absolute; left: 0.45rem; right: 25%; top: 0.45rem; height: 2px;
-    background: linear-gradient(to right, var(--pine) var(--fill, 0%), var(--line) var(--fill, 0%));
-    transition: --fill 0s;
-  }
-  .pipeline li { position: relative; padding: 1.6rem 0.75rem 0 0; font-size: 0.95rem; line-height: 1.5; }
-  .pipeline li::before {
-    content: ""; position: absolute; top: 0; left: 0; width: 0.95rem; height: 0.95rem; border-radius: 50%;
-    background: var(--paper); border: 2px solid var(--line);
-    transition: border-color .3s, background .3s;
-  }
-  .pipeline li.on::before { border-color: var(--pine); background: var(--pine); }
-  .pipeline b { display: block; font-weight: 600; }
-  .pipeline span { color: var(--ink-soft); font-size: 0.85rem; }
-  @media (max-width: 640px) {
-    .pipeline { grid-template-columns: 1fr; gap: 1rem; padding-left: 1.75rem; }
-    .pipeline::before { left: 0.45rem; right: auto; top: 0.5rem; bottom: 0.5rem; width: 2px; height: auto;
-      background: linear-gradient(to bottom, var(--pine) var(--fill, 0%), var(--line) var(--fill, 0%)); }
-    .pipeline li { padding: 0; }
-    .pipeline li::before { left: -1.75rem; top: 0.3rem; }
-  }
+  ul.items { margin: 8px 0; padding-left: 1.4em; }
+  ul.items > li { margin: 10px 0; }
+  ul.items > li::marker { color: var(--soft); }
+  ul.items strong { font-weight: 650; }
+  ul.items .how { display: block; color: var(--ink); opacity: .86; margin-top: 2px; }
 
-  .contact { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
-  .contact a { text-decoration: none; border-bottom: 1px solid var(--line); }
-  .contact a:hover { border-color: var(--pine); }
+  .stack { font-size: 14px; color: var(--soft); margin: 10px 0 0; }
+  .stack span { color: var(--ink); }
 
-  /* sections */
-  section { padding: 3rem 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 1.45rem; letter-spacing: -0.01em; margin: 0 0 1.5rem; font-weight: 700; }
-  h3 { font-size: 1.15rem; margin: 0; font-weight: 600; }
-  .lede { color: var(--ink-soft); margin: 0 0 1.75rem; max-width: 38em; }
+  /* simple table */
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 12px 0; }
+  th, td { border: 1px solid var(--faint); padding: 8px 10px; text-align: left; vertical-align: top; }
+  thead th { color: var(--soft); font-weight: 500; background: var(--callout); }
+  td.num { white-space: nowrap; font-weight: 600; }
 
-  /* summary */
-  .strengths { display: grid; gap: 1.5rem; margin: 0; }
-  .strengths div { border-left: 2px solid var(--pine); padding-left: 1rem; }
-  .strengths dt { font-weight: 600; margin-bottom: 0.25rem; }
-  .strengths dd { margin: 0; color: var(--ink-soft); }
+  .links { margin: 6px 0 10px; font-size: 15px; }
+  .links a { margin-right: 14px; }
 
-  /* before/after */
-  .deltas { width: 100%; border-collapse: collapse; margin-top: 2.25rem; font-size: 0.95rem; }
-  .deltas caption { text-align: left; font-weight: 600; margin-bottom: 0.5rem; }
-  .deltas th, .deltas td { text-align: left; vertical-align: top; padding: 0.7rem 0.75rem 0.7rem 0; border-bottom: 1px solid var(--line); }
-  .deltas th { font-weight: 500; color: var(--ink-soft); width: 34%; }
-  .deltas td.where { color: var(--ink-soft); font-size: 0.85rem; white-space: nowrap; text-align: right; padding-right: 0; }
-  .deltas s { color: var(--ink-soft); text-decoration-thickness: 1px; }
-  .deltas strong { color: var(--pine); font-weight: 600; }
-  @media (max-width: 560px) {
-    .deltas th, .deltas td { display: block; width: auto; padding: 0; border: 0; text-align: left; }
-    .deltas tr { display: block; padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
-    .deltas td.where { text-align: left; }
-  }
-
-  /* timeline */
-  .job { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 1.5rem; padding: 0 0 2.75rem; }
-  .job:last-child { padding-bottom: 0; }
-  .when { font-family: var(--mono); font-size: 0.82rem; color: var(--ink-soft); padding-top: 0.2rem; line-height: 1.5; }
-  .when .now { color: var(--pine); font-weight: 500; }
-  .job-body { border-left: 1px solid var(--line); padding-left: 1.5rem; position: relative; }
-  .job-body::before { content: ""; position: absolute; left: -5px; top: 0.55rem; width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
-  .job.current .job-body::before { background: var(--pine); }
-  .role { color: var(--ink-soft); font-size: 0.92rem; margin: 0.1rem 0 0.4rem; }
-  .context { margin: 0 0 1rem; }
-  .tag { display: inline-block; font-size: 0.8rem; color: var(--pine); background: var(--pine-wash); border-radius: 3px; padding: 0.05rem 0.5rem; margin: 0 0.3rem 0.4rem 0; }
-  @media (max-width: 640px) {
-    .job { grid-template-columns: 1fr; }
-    .when { padding: 0 0 0.35rem 1.5rem; }
-  }
-
-  .sub { margin: 1.5rem 0 0; }
-  .sub h4 { font-size: 1rem; font-weight: 600; margin: 0; }
-  .sub .meta { font-size: 0.88rem; color: var(--ink-soft); margin: 0 0 0.5rem; }
-
-  /* expandable points */
-  .points { list-style: none; margin: 0.5rem 0 0; padding: 0; }
-  .points li { border-top: 1px dashed var(--line); }
-  .points li:last-child { border-bottom: 1px dashed var(--line); }
-  details > summary {
-    list-style: none; cursor: pointer; padding: 0.65rem 1.75rem 0.65rem 0; position: relative; line-height: 1.6;
-  }
-  details > summary::-webkit-details-marker { display: none; }
-  details > summary::after {
-    content: "+"; position: absolute; right: 0.2rem; top: 0.6rem; font-family: var(--mono); color: var(--ink-soft);
-  }
-  details[open] > summary::after { content: "−"; color: var(--pine); }
-  details > summary b { font-weight: 600; }
-  details > summary:hover b { color: var(--pine); }
-  .detail { padding: 0 0 0.9rem; color: var(--ink-soft); font-size: 0.94rem; }
-  .detail p { margin: 0 0 0.5rem; }
-  .detail p:last-child { margin: 0; }
-
-  .stack { margin: 0.9rem 0 0; font-size: 0.85rem; color: var(--ink-soft); }
-  .stack span { font-family: var(--mono); font-size: 0.8rem; }
-  .post { font-size: 0.88rem; }
-
-  /* projects */
-  .project { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.75rem; margin-bottom: 1.5rem; }
-  .project.featured { border-color: var(--pine); border-width: 1.5px; }
-  .project .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
-  .status { font-size: 0.85rem; color: var(--pine); display: inline-flex; align-items: center; gap: 0.4rem; }
-  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--pine); box-shadow: 0 0 0 3px var(--pine-wash); }
-  .project .meta { font-size: 0.88rem; color: var(--ink-soft); margin: 0.25rem 0 0.9rem; }
-  .project .links { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; font-size: 0.9rem; margin: 0 0 1rem; padding: 0; list-style: none; }
-
-  /* skills */
-  .skills { display: grid; grid-template-columns: 9rem 1fr; gap: 0.9rem 1.5rem; margin: 0; }
-  .skills dt { font-weight: 600; font-size: 0.95rem; }
+  .skills { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; margin: 8px 0; }
+  .skills dt { color: var(--soft); }
   .skills dd { margin: 0; }
-  .skills .core { font-weight: 500; }
-  .skills .also { color: var(--ink-soft); }
-  @media (max-width: 560px) { .skills { grid-template-columns: 1fr; gap: 0.15rem; } .skills dd { margin-bottom: 0.9rem; } }
+  .skills .sub { color: var(--soft); }
 
-  footer { border-top: 1px solid var(--line); padding: 2.5rem 0 4rem; color: var(--ink-soft); font-size: 0.9rem; }
-  footer p { margin: 0 0 0.4rem; }
-
-  /* print = the PDF version */
-  @media print {
-    :root { --paper: #fff; --surface: #fff; --ink: #111; --ink-soft: #444; --line: #ccc; --pine: #2E6B5E; --pine-wash: #EEF3F1; }
-    @page { size: A4; margin: 14mm 14mm 16mm; }
-    body { font-size: 10pt; line-height: 1.6; }
-    .nav { display: none !important; }
-    .hero { padding: 0 0 1.5rem; }
-    .hero h1 { font-size: 20pt; margin-bottom: 1.25rem; }
-    .pipeline { margin-bottom: 1.25rem; }
-    .pipeline li::before { border-color: var(--pine); background: var(--pine); }
-    .pipeline::before { background: var(--pine); }
-    section { padding: 1.25rem 0; }
-    h2 { font-size: 14pt; margin-bottom: 0.75rem; }
-    .points li, .deltas tr, .strengths div, .job-body > h3, .role { break-inside: avoid; }
-    h2, h3, h4, .meta, .role { break-after: avoid; }
-    .job { padding-bottom: 1.5rem; }
-    .when { break-after: avoid; }
-    .project { padding: 1rem; }
-    details > summary::after { content: none; }
-    .print-only { display: inline !important; }
-    a[href^="http"].show-url::after { content: " (" attr(href) ")"; font-size: 8pt; color: #666; }
+  /* right-hand table of contents, desktop only */
+  .toc { display: none; }
+  @media (min-width: 1240px) {
+    .toc {
+      display: block; position: fixed; top: 96px; left: calc(50% + 420px);
+      width: 180px; font-size: 13.5px;
+    }
+    .toc a { display: block; text-decoration: none; color: var(--soft); padding: 3px 0 3px 10px; border-left: 2px solid var(--faint); }
+    .toc a:hover, .toc a.on { color: var(--ink); border-left-color: var(--ink); }
   }
-  .print-only { display: none; }
+
+  @media (max-width: 640px) {
+    .page { padding: 48px 20px 80px; }
+    h1 { font-size: 32px; }
+    .props { grid-template-columns: 96px 1fr; }
+    .skills { grid-template-columns: 1fr; gap: 0; }
+    .skills dd { margin-bottom: 10px; }
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { display: none; }
+    tr { border: 1px solid var(--faint); border-radius: 6px; margin-bottom: 8px; padding: 8px 10px; }
+    td { border: 0; padding: 2px 0; }
+  }
+
+  @media print {
+    :root { --bg: #fff; --ink: #222; --soft: #666; --faint: #ddd; --callout: #f5f5f3; }
+    @page { size: A4; margin: 14mm; }
+    body { font-size: 10pt; }
+    .page { padding: 0; max-width: none; }
+    .toc { display: none !important; }
+    h1 { font-size: 22pt; }
+    h2 { font-size: 15pt; margin-top: 18pt; break-after: avoid; }
+    h3, h4, .meta { break-after: avoid; }
+    ul.items > li, tr { break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
 
-<nav class="nav" aria-label="주요 섹션">
-  <div class="wrap">
-    <a class="nav-name" href="#top">이정현</a>
-    <a class="link" href="#experience">경력</a>
-    <a class="link" href="#projects">프로젝트</a>
-    <a class="link" href="#skills">기술</a>
-  </div>
+<nav class="toc" aria-label="목차">
+  <a href="#summary">요약</a>
+  <a href="#impact">핵심 성과</a>
+  <a href="#experience">경력</a>
+  <a href="#projects">사이드 프로젝트</a>
+  <a href="#skills">기술</a>
 </nav>
 
-<main id="top">
-  <header class="hero">
-    <div class="wrap">
-      <p class="hero-name">이정현 · 백엔드 개발자</p>
-      <h1>문제 정의부터 서비스 출시와 운영까지 연결하는 개발자</h1>
+<main class="page">
+  <h1>이정현</h1>
+  <p class="tagline">문제 정의부터 서비스 출시와 운영까지 연결하는 백엔드 개발자</p>
 
-      <ol class="pipeline" id="pipeline" aria-label="일하는 방식">
-        <li><b>근본 원인 분석</b><span>증상 대신 원인을 찾습니다</span></li>
-        <li><b>트레이드오프 검토</b><span>대안을 비교해 고릅니다</span></li>
-        <li><b>운영 가능한 구조</b><span>배포 후에도 버티게 설계합니다</span></li>
-        <li><b>검증된 결과</b><span>실데이터로 확인합니다</span></li>
-      </ol>
+  <dl class="props">
+    <dt><svg viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="9" rx="1.5"/><path d="M6 4V2.5h4V4"/></svg>직무</dt>
+    <dd>백엔드 개발자 (Java · Kotlin · Spring)</dd>
+    <dt><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg>경력</dt>
+    <dd>2021.07 – 현재</dd>
+    <dt><svg viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg>이메일</dt>
+    <dd><a href="mailto:akdl911215@naver.com">akdl911215@naver.com</a></dd>
+    <dt><svg viewBox="0 0 16 16"><path d="M4 2.5h2l1 3-1.5 1a7 7 0 0 0 4 4l1-1.5 3 1v2a1.5 1.5 0 0 1-1.5 1.5A10.5 10.5 0 0 1 2.5 4 1.5 1.5 0 0 1 4 2.5Z"/></svg>전화</dt>
+    <dd><a href="tel:+821050939902">010-5093-9902</a></dd>
+    <dt><svg viewBox="0 0 16 16"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-.8.8"/><path d="M9.5 6.5a3 3 0 0 0-4.2 0l-2 2a3 3 0 0 0 4.2 4.2l.8-.8"/></svg>링크</dt>
+    <dd><a href="https://github.com/akdl911215">GitHub</a> · <a href="https://akdl911215.tistory.com/">기술 블로그</a> · <a href="https://www.quitmate.co.kr/">QuitMate</a></dd>
+  </dl>
+  <hr>
 
-      <ul class="contact">
-        <li><a href="mailto:akdl911215@naver.com">akdl911215@naver.com</a></li>
-        <li><a href="tel:+821050939902">010-5093-9902</a></li>
-        <li><a class="show-url" href="https://github.com/akdl911215">GitHub</a></li>
-        <li><a class="show-url" href="https://akdl911215.tistory.com/">기술 블로그</a></li>
-        <li><a class="show-url" href="https://www.quitmate.co.kr/">QuitMate</a></li>
+  <div class="callout" id="summary">
+    <div class="icon" aria-hidden="true">💡</div>
+    <div>
+      <p>레거시 시스템 정상화부터 데이터 모델링·마이그레이션, CI/CD와 AWS 운영 환경 구축까지 서비스의 전체 라이프사이클을 경험했습니다. 근본 원인을 찾고, 트레이드오프를 비교해 기술을 고르고, 운영 가능한 구조로 만들어 실데이터로 검증하는 방식으로 일합니다.</p>
+      <ul>
+        <li><strong>아키텍처 설계</strong> — 하드코딩된 공정을 메타데이터 기반 워크플로 엔진으로 재설계해 재배포 없이 업무를 바꿀 수 있게 했습니다.</li>
+        <li><strong>레거시 정상화</strong> — 6개월간 방치된 서비스를 단독 인수해 멀티모듈 분리, B2B 데이터 모델 재설계, 무중단 배포까지 마쳤습니다.</li>
+        <li><strong>출시와 실운영</strong> — 금연 앱 QuitMate를 iOS·Android에 출시하고, 푸시·배치 같은 운영 문제를 직접 해결하고 있습니다.</li>
       </ul>
     </div>
-  </header>
+  </div>
 
-  <section aria-labelledby="h-summary">
-    <div class="wrap">
-      <h2 id="h-summary">요약</h2>
-      <p class="lede">레거시 시스템 정상화부터 데이터 모델링·마이그레이션, CI/CD와 AWS 운영 환경 구축까지 서비스의 전체 라이프사이클을 경험한 백엔드 개발자입니다.</p>
-      <dl class="strengths">
-        <div>
-          <dt>아키텍처 설계와 문제 해결</dt>
-          <dd>하드코딩된 공정을 메타데이터 기반 워크플로 엔진으로 재설계해 재배포 없이 업무를 바꿀 수 있게 했고, SSH/WinRM 기반 사전 서버 검증 파이프라인을 구축했습니다.</dd>
-        </div>
-        <div>
-          <dt>레거시 정상화와 운영 안정화</dt>
-          <dd>6개월간 방치된 레거시 서비스를 단독 인수해 멀티모듈 분리, B2B 데이터 모델 재설계, AWS 무중단 배포 표준화를 마쳤습니다.</dd>
-        </div>
-        <div>
-          <dt>서비스 출시와 실운영</dt>
-          <dd>금연 관리 앱 QuitMate의 기획·백엔드·앱·운영을 맡아 App Store와 Google Play에 출시했고, 푸시 발송과 배치 이관 같은 운영 문제를 직접 해결하고 있습니다.</dd>
-        </div>
-      </dl>
+  <h2 id="impact">핵심 성과</h2>
+  <table>
+    <thead><tr><th>무엇을</th><th>결과</th><th>어디서</th></tr></thead>
+    <tbody>
+      <tr><td>배포 자동화</td><td class="num">약 10분 → 1분 미만</td><td>팔팔즈</td></tr>
+      <tr><td>공정 변경 방식</td><td class="num">재배포 → 관리자 화면에서 변경</td><td>커브 MES</td></tr>
+      <tr><td>생산계획 화면 2개</td><td class="num">신규 테이블 1개로 구현</td><td>커브 MES</td></tr>
+      <tr><td>배포 중 다운타임</td><td class="num">Rolling 무중단 배포로 제거</td><td>헬스포트</td></tr>
+      <tr><td>앱 출시</td><td class="num">iOS · Android 출시, 운영 중</td><td>QuitMate</td></tr>
+    </tbody>
+  </table>
 
-      <table class="deltas">
-        <caption>바꾼 것들</caption>
-        <tbody>
-          <tr><th scope="row">배포 시간</th><td><s>약 10분 수동 SCP</s> → <strong>1분 미만 자동 배포</strong></td><td class="where">팔팔즈</td></tr>
-          <tr><th scope="row">공정 변경</th><td><s>코드 수정 후 재배포</s> → <strong>관리자 화면에서 변경</strong></td><td class="where">커브 MES</td></tr>
-          <tr><th scope="row">생산계획 화면 2개</th><td><strong>신규 테이블 1개, 신규 서비스 0개</strong>로 구현</td><td class="where">커브 MES</td></tr>
-          <tr><th scope="row">배포 중 다운타임</th><td><s>단일 배포</s> → <strong>Rolling 무중단 배포</strong></td><td class="where">헬스포트</td></tr>
-          <tr><th scope="row">경기 이벤트 반영</th><td><s>CRON 주기 조회</s> → <strong>WebSocket 실시간 Push</strong></td><td class="where">팔팔즈</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+  <h2 id="experience">경력</h2>
 
-  <section id="experience" aria-labelledby="h-exp">
-    <div class="wrap">
-      <h2 id="h-exp">경력</h2>
+  <h3>커브 (CURVC)</h3>
+  <p class="meta"><b>백엔드 개발자</b> · 2025.12 – 현재<br>자사 플랫폼 설계·개발, 고객사 시스템과 Atlassian 애드온 개발</p>
 
-      <article class="job current">
-        <div class="when">2025.12 –<br><span class="now">현재</span></div>
-        <div class="job-body">
-          <h3>커브 (CURVC)</h3>
-          <p class="role">백엔드 개발자</p>
-          <p class="context">자사 플랫폼 설계·개발, 고객사 시스템과 Atlassian 애드온 개발</p>
+  <h4>EV 배터리 재제조 통합관리 시스템 (MES / WMS)</h4>
+  <p class="meta">2026.10 – 현재 · 3인 팀, 풀스택</p>
+  <p>완성차 OEM 보증 건과 일반 건을 분리 추적하며, 회수부터 입고·생산계획·6단계 재제조 공정·출하까지 14단계 전 공정을 하나의 시스템으로 통합하고 있습니다.</p>
+  <ul class="items">
+    <li><strong>메타데이터 기반 워크플로 엔진 설계</strong>
+      <span class="how">하드코딩된 공정을 <code>MetadataDefinition</code>·<code>MetadataEntry</code> 2계층과 JSON 흐름도(<code>ProcessTemplate</code>)로 분리했습니다. React Flow 편집 화면과 액션·자동함수 레지스트리를 만들어, 코드 수정과 재배포 없이 관리자 화면에서 공정을 바꿀 수 있게 했습니다.</span></li>
+    <li><strong>중복 저장을 배제한 생산계획 관리</strong>
+      <span class="how">일별·월별 엑셀 계획을 화면으로 옮기면서, 실적·공정 데이터는 기존 상태와 보고서에서 파생해 조회하고 사용자가 정하는 계획 값만 3컬럼 테이블로 분리했습니다. 신규 테이블 1개와 기존 조회 로직 재사용으로 화면 2개를 구현했습니다.</span></li>
+    <li><strong>엑셀 일괄 등록과 예외 방어</strong>
+      <span class="how">Apache POI 기반 회수 입고 일괄 등록을 구현하고 현장 실파일(12시트, 241행)로 검증했습니다. 가변 길이 업체코드 파싱 실패와 헤더 오인 버그(261행 오류)를 해결했습니다.</span></li>
+    <li><strong>채번 체계와 코드 품질 자동화</strong>
+      <span class="how">배차 완료 전이 시점의 자동 액션으로 채번을 분리하고 업무유형별 독립 채번을 적용했습니다. DTO 원시 타입 전환으로 NPE 6곳을 없애고 Git <code>pre-commit</code> 훅을 도입했습니다.</span></li>
+  </ul>
+  <p class="stack">기술 <span>Java 21, Spring Boot 4.1, JPA, PostgreSQL, Apache POI, React 19, TypeScript 6, Ant Design 6, React Flow, Vite 8</span></p>
 
-          <div class="sub">
-            <h4>EV 배터리 재제조 통합관리 시스템 (MES / WMS)</h4>
-            <p class="meta">2026.10 – 현재 · 3인 팀, 풀스택</p>
-            <p class="context">완성차 OEM 보증 건과 일반 건을 분리 추적하며, 회수부터 입고·생산계획·6단계 재제조 공정·출하까지 14단계 전 공정을 하나의 시스템으로 통합하고 있습니다.</p>
-            <ul class="points">
-              <li><details><summary><b>메타데이터 기반 워크플로 엔진</b> — 재배포 없이 관리자 화면에서 공정 변경</summary>
-                <div class="detail"><p>하드코딩된 기존 공정을 <code>MetadataDefinition</code>·<code>MetadataEntry</code> 2계층과 JSON 기반 흐름도(<code>ProcessTemplate</code>)로 분리했습니다. React Flow 편집 화면과 액션·자동함수 레지스트리를 구축해 코드 수정 없이 공정을 바꿀 수 있게 설계했습니다.</p></div>
-              </details></li>
-              <li><details><summary><b>스키마 최소화 생산계획 관리</b> — 신규 테이블 1개, 서비스 0개로 화면 2개</summary>
-                <div class="detail"><p>일별·월별 엑셀 수작업 계획을 화면으로 옮기면서, 실적·공정 데이터는 기존 상태와 보고서에서 파생시키고 사용자가 고르는 계획 데이터만 복합키 3컬럼 테이블로 분리했습니다.</p></div>
-              </details></li>
-              <li><details><summary><b>대용량 엑셀 일괄 등록과 예외 방어</b> — 실파일 12시트 241행 검증</summary>
-                <div class="detail"><p>Apache POI 기반 회수 입고 일괄 등록을 구현하고, 가변 길이 업체코드 파싱 실패와 헤더 오인 버그(261행 오류)를 해결했습니다.</p></div>
-              </details></li>
-              <li><details><summary><b>제품 식별자 채번과 코드 품질 자동화</b> — NPE 6곳 제거, pre-commit 도입</summary>
-                <div class="detail"><p>배차 완료 전이 시점의 자동 액션으로 채번을 분리하고 업무유형별 독립 채번 구조를 적용했습니다. DTO 원시 타입 전환으로 NPE 6곳을 해결하고 Git <code>pre-commit</code> 훅으로 코드 품질을 표준화했습니다.</p></div>
-              </details></li>
-            </ul>
-            <p class="stack">기술 <span>Java 21, Spring Boot 4.1, JPA, PostgreSQL, Apache POI, React 19, TypeScript 6, Ant Design 6, React Flow, Vite 8</span></p>
-          </div>
+  <h4>자사 배포 관리 플랫폼</h4>
+  <p class="meta">2025.12 – 2026.09</p>
+  <ul class="items">
+    <li><strong>배포 관리 도메인 설계</strong>
+      <span class="how"><code>app_server</code>, <code>credential</code>, <code>deployment_config</code>, <code>deployment_mapping</code> 등 핵심 엔티티와 매핑 구조를 설계·구현했습니다.</span></li>
+    <li><strong>SSH / WinRM 사전 서버 검증</strong>
+      <span class="how">배포 단계에서야 접속·인증 오류가 드러나던 문제를 막으려고 등록 단계 검증을 설계했습니다. SSHJ, Apache MINA SSHD, JSch, <code>spring-integration-sftp</code>를 비교해 <code>spring-integration-sftp</code>를 선정했고, 연결·파일 전송·명령 실행 4단계 검증과 동일 인증정보 중복 검증 생략을 구현했습니다.</span></li>
+    <li><strong>레거시 데이터 마이그레이션</strong>
+      <span class="how">Preview → 오류 결과 다운로드 → DB 적재의 3단계 프로세스로 잘못된 데이터가 운영 DB에 들어가는 것을 막았습니다.</span></li>
+    <li><strong>운영 감사·변경 이력 보고서</strong>
+      <span class="how">사용자·기간·변경 유형 기준으로 요약·상세 보고서를 나눠 장애와 변경 원인 추적을 빠르게 했습니다.</span></li>
+  </ul>
 
-          <div class="sub">
-            <h4>자사 배포 관리 플랫폼</h4>
-            <p class="meta">2025.12 – 2026.09</p>
-            <ul class="points">
-              <li><details><summary><b>배포 관리 도메인 설계</b> — 서버·인증정보·배포 설정 매핑 구조</summary>
-                <div class="detail"><p><code>app_server</code>, <code>credential</code>, <code>deployment_config</code>, <code>deployment_mapping</code> 등 핵심 엔티티와 매핑 구조를 설계하고 구현했습니다.</p></div>
-              </details></li>
-              <li><details><summary><b>SSH / WinRM 사전 서버 검증</b> — 배포 전에 접속·인증 오류를 잡아냄</summary>
-                <div class="detail"><p>실제 배포 단계에서야 접속·인증 오류가 드러나던 문제를 막기 위해 등록 단계 사전 검증을 설계했습니다. SSHJ, Apache MINA SSHD, JSch, <code>spring-integration-sftp</code>를 비교해 <code>spring-integration-sftp</code>를 선정했습니다.</p><p>Linux/Unix(SSH)와 Windows(WinRM) 환경에서 연결·파일 전송·명령 실행 4단계 검증을 구현하고, 같은 인증정보는 중복 검증을 건너뛰게 했습니다.</p></div>
-              </details></li>
-              <li><details><summary><b>레거시 데이터 마이그레이션</b> — 잘못된 데이터의 운영 DB 유입 차단</summary>
-                <div class="detail"><p>기존 버전 데이터를 신규 모델로 변환·적재하는 검증 로직과 Preview → 오류 결과 다운로드 → DB 적재의 3단계 프로세스를 구성했습니다.</p></div>
-              </details></li>
-              <li><details><summary><b>운영 감사·변경 이력 보고서</b> — 장애·변경 원인 추적 속도 개선</summary>
-                <div class="detail"><p>사용자·기간·변경 유형 기준으로 요약 보고서와 상세 보고서를 분리 구현했습니다.</p></div>
-              </details></li>
-            </ul>
-          </div>
-        </div>
-      </article>
+  <h3>헬스포트</h3>
+  <p class="meta"><b>백엔드 개발자</b> · 2025.01 – 2025.11<br>인수인계 문서와 인프라 정보 없이 6개월간 방치된 Kotlin 레거시 서비스를 단독 인수</p>
+  <ul class="items">
+    <li><strong>멀티모듈 정상화</strong>
+      <span class="how">루트 Gradle에 몰린 설정을 모듈별 <code>build.gradle</code>로 분리해 설정 충돌을 없애고 모듈별 독립 빌드·배포 환경을 만들었습니다. 신규 도메인은 Kotlin + JPA/JPQL로 표준화했습니다.</span></li>
+    <li><strong>B2B 확장형 데이터 아키텍처</strong>
+      <span class="how">여러 제휴사가 같은 서비스를 쓰도록 도메인 중심 모델로 재설계하고, 제휴사별 데이터 책임을 분리해 신규 제휴사 온보딩 때 스키마를 고치지 않아도 되게 했습니다.</span></li>
+    <li><strong>AWS 무중단 배포 표준화</strong>
+      <span class="how">Elastic Beanstalk, ALB, EC2 다중 인스턴스에 Rolling Deployment를 적용하고 GitHub Actions CI/CD·헬스체크·롤백 절차를 표준화했습니다.</span></li>
+  </ul>
+  <p class="stack">기술 <span>Kotlin, Spring Boot, JPA, JOOQ, MariaDB, AWS (Elastic Beanstalk, ALB, EC2), GitHub Actions</span></p>
 
-      <article class="job">
-        <div class="when">2025.01 –<br>2025.11</div>
-        <div class="job-body">
-          <h3>헬스포트</h3>
-          <p class="role">백엔드 개발자</p>
-          <p><span class="tag">레거시 단독 인수</span><span class="tag">Kotlin</span></p>
-          <p class="context">인수인계 문서와 인프라 정보 없이 6개월간 방치된 Kotlin 레거시 서비스를 혼자 맡아 구조를 정상화했습니다.</p>
-          <ul class="points">
-            <li><details><summary><b>멀티모듈 정상화</b> — 모듈별 독립 빌드·배포 환경 구성</summary>
-              <div class="detail"><p>코드·빌드·인프라 위험요소를 분석하고, 루트 Gradle에 몰려 있던 설정을 모듈별 <code>build.gradle</code>로 분리해 모듈 간 설정 충돌을 없앴습니다. 신규 도메인은 Kotlin + JPA/JPQL로 표준화했습니다.</p></div>
-            </details></li>
-            <li><details><summary><b>B2B 확장형 데이터 아키텍처</b> — 신규 제휴사 온보딩 시 스키마 수정 불필요</summary>
-              <div class="detail"><p>여러 제휴사가 같은 서비스를 쓸 수 있도록 도메인 중심 모델로 재설계하고, 정규화·인덱싱 전략과 제휴사별 데이터 책임 분리를 적용했습니다.</p></div>
-            </details></li>
-            <li><details><summary><b>AWS 무중단 배포 표준화</b> — 배포 중 다운타임 제거, 롤백 절차 정립</summary>
-              <div class="detail"><p>Elastic Beanstalk, ALB, EC2 기반 다중 인스턴스 인프라에 Rolling Deployment를 적용하고, GitHub Actions CI/CD·헬스체크·롤백 절차를 표준화해 장애 복구를 단순화했습니다.</p></div>
-            </details></li>
-          </ul>
-          <p class="stack">기술 <span>Kotlin, Spring Boot, JPA, JOOQ, MariaDB, AWS (Elastic Beanstalk, ALB, EC2), GitHub Actions</span></p>
-        </div>
-      </article>
+  <h3>브릿지</h3>
+  <p class="meta"><b>백엔드 개발자</b> · 2024.06 – 2024.11<br>PHP 레거시 시스템의 Spring Boot 전환과 AWS 인프라 통합</p>
+  <ul class="items">
+    <li><strong>PHP → Spring Boot 점진적 전환</strong>
+      <span class="how">PHP 코드베이스를 Spring Boot + JPA로 재구성하고, 반복되던 분기·출력 로직을 Strategy/Factory 패턴으로 분리해 핵심 코드 수정 없이 기능을 추가할 수 있게 했습니다.</span></li>
+    <li><strong>AWS HTTPS 통합과 배포 자동화</strong>
+      <span class="how">수동 관리하던 DNS·SSL 인증서·인프라를 ELB, Route53, ACM, EC2로 통합하고 GitHub Actions 자동 배포를 구축했습니다. <a href="https://akdl911215.tistory.com/601">관련 글</a></span></li>
+  </ul>
+  <p class="stack">기술 <span>Java, Spring Boot, JPA, MySQL, AWS (EC2, ELB, Route53, ACM), GitHub Actions</span></p>
 
-      <article class="job">
-        <div class="when">2024.06 –<br>2024.11</div>
-        <div class="job-body">
-          <h3>브릿지</h3>
-          <p class="role">백엔드 개발자</p>
-          <p><span class="tag">PHP → Spring Boot 전환</span></p>
-          <ul class="points">
-            <li><details><summary><b>PHP 레거시의 점진적 Spring Boot 전환</b> — 핵심 코드 수정 없이 확장 가능한 구조</summary>
-              <div class="detail"><p>기존 PHP 코드베이스를 분석해 Spring Boot + JPA로 재구성하고, 반복되던 조건 분기와 출력 로직을 Strategy/Factory 패턴으로 분리했습니다.</p></div>
-            </details></li>
-            <li><details><summary><b>AWS HTTPS 통합과 배포 자동화</b> — 수동 배포 작업 제거</summary>
-              <div class="detail"><p>수동으로 관리하던 DNS·SSL 인증서·인프라를 ELB, Route53, ACM, EC2로 통합하고 GitHub Actions 자동 배포 파이프라인을 구축했습니다. <a class="post show-url" href="https://akdl911215.tistory.com/601">관련 글</a></p></div>
-            </details></li>
-          </ul>
-          <p class="stack">기술 <span>Java, Spring Boot, JPA, MySQL, AWS (EC2, ELB, Route53, ACM), GitHub Actions</span></p>
-        </div>
-      </article>
+  <h3>팔팔즈</h3>
+  <p class="meta"><b>백엔드 개발자</b> · 2022.11 – 2024.03<br>스포츠 방송 연동 실시간 게임·데이터 서비스</p>
+  <ul class="items">
+    <li><strong>도메인 분리와 실시간 파이프라인</strong>
+      <span class="how">웹·앱·어드민에 중복된 공통 기능을 도메인 서비스로 분리하고, 외부 스포츠 데이터를 RabbitMQ로 수집해 CRON 대신 WebSocket(Socket.IO) Push로 경기 이벤트를 즉시 반영했습니다.</span></li>
+    <li><strong>CI/CD 구축, 배포 시간 90% 이상 단축</strong>
+      <span class="how">수동 SCP 배포를 GitHub Actions + Self-hosted Runner + EC2로 전환해 약 10분 걸리던 배포를 1분 미만으로 줄였습니다. <a href="https://akdl911215.tistory.com/543">관련 글</a></span></li>
+    <li><strong>로깅·코드 컨벤션 표준화</strong>
+      <span class="how">Winston 로그를 날짜·유형별로 분리하고 TypeScript 타입·네이밍 규칙을 정립했습니다.</span></li>
+  </ul>
+  <p class="stack">기술 <span>NestJS, TypeScript, PostgreSQL, Prisma, Redis, RabbitMQ, Socket.IO, Docker, AWS, GitHub Actions</span></p>
 
-      <article class="job">
-        <div class="when">2022.11 –<br>2024.03</div>
-        <div class="job-body">
-          <h3>팔팔즈</h3>
-          <p class="role">백엔드 개발자</p>
-          <p><span class="tag">실시간 데이터</span><span class="tag">배포 자동화</span></p>
-          <p class="context">스포츠 방송과 연동되는 실시간 게임·데이터 서비스를 개발했습니다.</p>
-          <ul class="points">
-            <li><details><summary><b>도메인 분리와 실시간 파이프라인</b> — CRON 조회를 실시간 Push로 전환</summary>
-              <div class="detail"><p>웹·앱·어드민에서 중복 개발하던 공통 기능을 도메인 단위 서비스로 분리했습니다. 외부 스포츠 데이터를 RabbitMQ로 비동기 수집하고 WebSocket(Socket.IO) Push로 경기 이벤트를 즉시 반영했습니다.</p></div>
-            </details></li>
-            <li><details><summary><b>CI/CD 구축</b> — 배포 시간 약 10분에서 1분 미만으로, 90% 이상 단축</summary>
-              <div class="detail"><p>수동 SCP 배포를 GitHub Actions + Self-hosted Runner + EC2 자동 배포로 전환했습니다. <a class="post show-url" href="https://akdl911215.tistory.com/543">관련 글</a></p></div>
-            </details></li>
-            <li><details><summary><b>로깅·코드 컨벤션 표준화</b> — 장애 추적성 개선</summary>
-              <div class="detail"><p>Winston 로그를 날짜·유형별로 분리하고, 공통 모듈화와 TypeScript 타입·네이밍 규칙을 정립했습니다.</p></div>
-            </details></li>
-          </ul>
-          <p class="stack">기술 <span>NestJS, TypeScript, PostgreSQL, Prisma, Redis, RabbitMQ, Socket.IO, Docker, AWS, GitHub Actions</span></p>
-        </div>
-      </article>
+  <h3>루나·클랜</h3>
+  <p class="meta"><b>백엔드 개발자</b> · 2021.07 – 2022.07<br>자사 주차장 솔루션 구축과 외부 기업 API 연동</p>
+  <ul class="items">
+    <li><strong>주차장 솔루션과 AI허브 주차장 시스템</strong>
+      <span class="how">입출차 관리, 정산, 관제 데이터 처리를 위한 백엔드 API와 데이터베이스를 설계·구축했습니다.</span></li>
+    <li><strong>외부 파트너사 연동 API</strong>
+      <span class="how">S사·C사·L사 등 이기종 시스템과의 REST API를 개발하고 Jenkins로 운영 배포했습니다.</span></li>
+  </ul>
+  <p class="stack">기술 <span>Node.js, Express, TypeScript, JavaScript, React, Vue.js, Jenkins</span></p>
 
-      <article class="job">
-        <div class="when">2021.07 –<br>2022.07</div>
-        <div class="job-body">
-          <h3>루나·클랜</h3>
-          <p class="role">백엔드 개발자</p>
-          <ul class="points">
-            <li><details><summary><b>자사 주차장 솔루션과 AI허브 주차장 시스템</b> — 입출차·정산·관제 백엔드</summary>
-              <div class="detail"><p>입출차 관리, 정산, 관제 데이터 처리를 위한 백엔드 API와 데이터베이스를 설계·구축했습니다.</p></div>
-            </details></li>
-            <li><details><summary><b>외부 파트너사 연동 API</b> — S사·C사·L사 등 이기종 시스템 연동</summary>
-              <div class="detail"><p>데이터 송수신용 REST API를 개발하고 Jenkins로 운영 배포했습니다.</p></div>
-            </details></li>
-          </ul>
-          <p class="stack">기술 <span>Node.js, Express, TypeScript, JavaScript, React, Vue.js, Jenkins</span></p>
-        </div>
-      </article>
-    </div>
-  </section>
+  <h2 id="projects">사이드 프로젝트</h2>
 
-  <section id="projects" aria-labelledby="h-proj">
-    <div class="wrap">
-      <h2 id="h-proj">사이드 프로젝트</h2>
+  <h3>QuitMate — 금연 행동 개선 앱</h3>
+  <p class="meta"><b>기획 · 백엔드 · 앱 · 운영</b> · 2025.02 – 현재 · iOS · Android 출시, 운영 중</p>
+  <p class="links"><a href="https://www.quitmate.co.kr/">서비스 소개</a><a href="https://admin.quitmate.co.kr/">어드민 웹</a><a href="https://github.com/addiction1215/addiction">Backend</a><a href="https://github.com/addiction1215/addiction-front-app">App</a><a href="https://github.com/addiction1215/quitmate-admin-server">Admin Backend</a><a href="https://github.com/addiction1215/quitmate-admin-front">Admin Frontend</a></p>
+  <p>흡연 욕구를 억지로 참게 하는 대신 기록·피드백·미션으로 금연 행동을 이끄는 서비스입니다.</p>
+  <ul class="items">
+    <li><strong>푸시 발송 Transactional Outbox 재설계</strong>
+      <span class="how">고정 시각 발송의 실패 유실과 다중 인스턴스 중복 발송을 막기 위해 <code>push_outbox</code> 기반 파이프라인을 만들었습니다. 유니크 키와 <code>INSERT IGNORE</code>로 발송 의도를 멱등하게 만들고, 조건부 <code>UPDATE</code> 선점으로 중복을 차단했으며, 지수 백오프(2ⁿ분, 최대 5회) 재시도와 멈춘 작업 자동 복구를 넣었습니다.</span></li>
+    <li><strong>MySQL → MongoDB Time Series 이관 배치의 멱등성</strong>
+      <span class="how">unique 인덱스와 upsert가 없는 Time Series 제약에서 재시도·Blue/Green 동시 실행 시 중복이 생기던 문제를 MySQL 날짜 락, 실데이터 우선 보존 규칙, 조회 시 단일 문서 선택으로 해결했습니다. 이관 누락 원인 5가지를 분석해 누락일 자동 보정(<code>CATCH_UP</code>) 구조도 설계했습니다.</span></li>
+    <li><strong>인증·보안 정비</strong>
+      <span class="how">Refresh Token Rotation과 앱의 401 single-flight 재발급 인터셉터를 구축하고, 동시 로그인 경합은 <code>device_id</code> 유니크 키 UPSERT로 막았습니다. 로그 민감정보 마스킹과 계정 존재 여부를 숨기는 비밀번호 재설정을 적용했습니다.</span></li>
+    <li><strong>클라이언트 상태 동기화와 릴리스 장애 대응</strong>
+      <span class="how">React Query 낙관적 업데이트·롤백을 카운트와 캘린더 캐시에 함께 적용하고, Android R8 빌드 후 생긴 소셜 로그인 장애를 SDK별 <code>keep</code> 규칙과 Expo Config Plugin으로 해결했습니다.</span></li>
+    <li><strong>데이터 기반 제품 운영</strong>
+      <span class="how">북극성 지표(주간 금연 행동일 수)와 5대 제품 원칙으로 우선순위를 정하고, Jira 규칙과 주간 배포 사이클을 정착시켰습니다.</span></li>
+  </ul>
+  <p class="stack">기술 <span>Java 17, Spring Boot 3.4, JPA, QueryDSL, MySQL 8, MongoDB (Time Series), Expo (React Native), TypeScript, TanStack React Query, AWS EC2/S3, Nginx (Blue/Green), GitHub Actions</span></p>
 
-      <article class="project featured">
-        <div class="head">
-          <h3>QuitMate — 금연 행동 개선 앱</h3>
-          <span class="status">iOS · Android 출시, 운영 중</span>
-        </div>
-        <p class="meta">2025.02 – 현재 · 기획, 백엔드, 앱, 운영 DB·배포</p>
-        <ul class="links">
-          <li><a class="show-url" href="https://www.quitmate.co.kr/">서비스 소개</a></li>
-          <li><a class="show-url" href="https://admin.quitmate.co.kr/">어드민 웹</a></li>
-          <li><a href="https://github.com/addiction1215/addiction">Backend</a></li>
-          <li><a href="https://github.com/addiction1215/addiction-front-app">App</a></li>
-          <li><a href="https://github.com/addiction1215/quitmate-admin-server">Admin Backend</a></li>
-          <li><a href="https://github.com/addiction1215/quitmate-admin-front">Admin Frontend</a></li>
-        </ul>
-        <p class="context">흡연 욕구를 억지로 참게 하는 대신 기록·피드백·미션으로 금연 행동을 이끄는 서비스입니다. 제품 의사결정부터 개발·배포·운영까지 맡고 있습니다.</p>
-        <ul class="points">
-          <li><details><summary><b>푸시 발송 Transactional Outbox 재설계</b> — 발송 유실과 다중 인스턴스 중복 발송 해결</summary>
-            <div class="detail"><p><code>push_outbox</code> 테이블 기반 파이프라인을 만들고, 유니크 키와 <code>INSERT IGNORE</code>로 발송 의도를 멱등하게 생성했습니다. 디스패처의 조건부 <code>UPDATE</code> 선점으로 중복을 막고, 지수 백오프(2ⁿ분, 최대 5회) 재시도와 멈춘 작업 자동 복구를 넣었습니다.</p><p>사용자별 4슬롯 발송 시각 API와 등급·시간대별 문구 풀 120종도 함께 구현했습니다.</p></div>
-          </details></li>
-          <li><details><summary><b>MySQL → MongoDB Time Series 자정 이관 배치</b> — 재시도·Blue/Green 동시 실행에도 중복 없음</summary>
-            <div class="detail"><p>unique 인덱스와 upsert를 지원하지 않는 Time Series 컬렉션 제약 아래에서 MySQL 날짜 락, 실데이터 우선 보존의 멱등 저장 규칙, 조회 시 단일 문서 선택 로직을 적용했습니다.</p><p>이관 누락 사고의 원인 5가지를 분석해 실행 이력·락·재시도·누락일 자동 보정(<code>CATCH_UP</code>) 구조를 설계했습니다.</p></div>
-          </details></li>
-          <li><details><summary><b>인증·보안 정비</b> — 토큰 재발급 경합과 민감정보 노출 해소</summary>
-            <div class="detail"><p>Refresh Token Rotation과 앱의 401 single-flight 재발급 인터셉터를 구축하고, 동시 로그인 경합은 <code>device_id</code> 유니크 키 기반 UPSERT로 막았습니다. 인증·SQL 로그의 민감정보를 마스킹하고, 계정 존재 여부를 드러내지 않는 일회용 코드 기반 비밀번호 재설정을 적용했습니다.</p></div>
-          </details></li>
-          <li><details><summary><b>클라이언트 상태 동기화와 릴리스 빌드 장애 대응</b> — 낙관적 업데이트, R8 소셜 로그인 장애 해결</summary>
-            <div class="detail"><p>React Query 낙관적 업데이트와 롤백을 흡연 카운트·월별 캘린더 캐시에 함께 적용하고, 중복 탭 방지와 5초 되돌리기 UX를 구현했습니다. Android R8 빌드 후 생긴 소셜 로그인 장애는 SDK별 <code>keep</code> 규칙과 Expo Config Plugin으로 해결했습니다.</p></div>
-          </details></li>
-          <li><details><summary><b>데이터 기반 제품 운영</b> — 북극성 지표와 주간 배포 사이클</summary>
-            <div class="detail"><p>북극성 지표(주간 금연 행동일 수)와 5대 제품 원칙으로 기능 우선순위를 재정비하고, Jira 업무 유형·레이블 규칙과 주간 배포 사이클을 정착시켰습니다.</p></div>
-          </details></li>
-        </ul>
-        <p class="stack">기술 <span>Java 17, Spring Boot 3.4, JPA, QueryDSL, MySQL 8, MongoDB (Time Series), Expo (React Native), TypeScript, TanStack React Query, AWS EC2/S3, Nginx (Blue/Green), GitHub Actions</span></p>
-      </article>
+  <h3>제이치스 — 커뮤니티·실시간 채팅 서비스</h3>
+  <p class="meta"><b>설계 · 개발 · 운영</b> · 2024.02 – 2025.11 · 단독 설계 후 팀 협업으로 확장</p>
+  <p class="links"><a href="https://docs.google.com/document/d/1ggQgUDmFuGCpXA2xTt9fgx7E1TGhMh_PLV0J-EoRKew/edit?tab=t.0">기획·아키텍처 문서</a><a href="https://akdl911215.tistory.com/610">관련 글</a></p>
+  <ul class="items">
+    <li><strong>인프라 비용 절감</strong>
+      <span class="how">실시간 Top 10 집계를 Redis에서 PostgreSQL + Scheduled Job으로 옮기고 히스토리 테이블을 추가했습니다.</span></li>
+    <li><strong>제한된 EC2에서의 배포 안정화</strong>
+      <span class="how">Swap과 Node.js Heap을 튜닝하고 파일 저장소를 S3로 분리해 배포 시 CPU 급증과 지연을 해결했습니다.</span></li>
+    <li><strong>운영·스테이징 분리와 보안</strong>
+      <span class="how">Route53·ACM·ALB HTTPS 환경에 Cloudflare를 적용하고 GCP에 Stage 환경을 따로 구성했습니다.</span></li>
+    <li><strong>실시간 채팅과 추천</strong>
+      <span class="how">Kafka + WebSocket 기반으로 1:1에서 다자간까지 확장 가능한 채팅 스키마를 설계하고, 태그 빈도·연관도 기반 게시글 추천을 구현했습니다.</span></li>
+  </ul>
+  <p class="stack">기술 <span>NestJS, TypeScript, Prisma, PostgreSQL, Kafka, WebSocket, React, React Native, AWS, GCP, Cloudflare, GitHub Actions</span></p>
 
-      <article class="project">
-        <div class="head">
-          <h3>제이치스 — 커뮤니티·실시간 채팅 서비스</h3>
-        </div>
-        <p class="meta">2024.02 – 2025.11 · 초기 단독 설계·개발 후 팀 협업으로 확장</p>
-        <ul class="links">
-          <li><a class="show-url" href="https://docs.google.com/document/d/1ggQgUDmFuGCpXA2xTt9fgx7E1TGhMh_PLV0J-EoRKew/edit?tab=t.0">기획·아키텍처 문서</a></li>
-          <li><a href="https://akdl911215.tistory.com/610">관련 글</a></li>
-        </ul>
-        <ul class="points">
-          <li><details><summary><b>인프라 비용 절감</b> — Redis 집계를 PostgreSQL + Scheduled Job으로 전환</summary>
-            <div class="detail"><p>실시간 Top 10 집계에 쓰던 Redis의 운영 비용을 줄이고, 히스토리 테이블을 추가해 데이터 보존과 추후 분석이 가능하게 했습니다.</p></div>
-          </details></li>
-          <li><details><summary><b>제한된 EC2에서의 배포 안정화</b> — 배포 시 CPU 급증·지연 해결</summary>
-            <div class="detail"><p>Swap 메모리와 Node.js Heap Memory를 튜닝하고 파일 저장소를 Amazon S3로 분리해 단일 인스턴스 환경을 안정화했습니다.</p></div>
-          </details></li>
-          <li><details><summary><b>운영·스테이징 분리와 보안</b> — 운영 반영 전 사전 검증 체계</summary>
-            <div class="detail"><p>Route53, ACM, ALB 기반 HTTPS 환경에 Cloudflare CDN·보안 정책을 적용하고, GCP에 Stage 환경을 따로 구성했습니다.</p></div>
-          </details></li>
-          <li><details><summary><b>실시간 채팅과 추천</b> — Kafka + WebSocket 채팅, 태그 기반 추천</summary>
-            <div class="detail"><p>1:1에서 다자간으로 확장 가능한 스키마(<code>ChatRoom</code>, <code>ChatRoomParticipant</code>, <code>ChatMessage</code>)를 설계하고, 사용자 태그 빈도·연관도 기반 게시글 추천 로직을 구현했습니다.</p></div>
-          </details></li>
-        </ul>
-        <p class="stack">기술 <span>NestJS, TypeScript, Prisma, PostgreSQL, Kafka, WebSocket, React, React Native, AWS (EC2, S3, ALB, Route53, ACM), GCP, Cloudflare, GitHub Actions</span></p>
-      </article>
-    </div>
-  </section>
-
-  <section id="skills" aria-labelledby="h-skills">
-    <div class="wrap">
-      <h2 id="h-skills">기술</h2>
-      <p class="lede">굵은 글씨는 실무에서 주력으로 쓰는 기술, 나머지는 프로젝트에서 사용한 기술입니다.</p>
-      <dl class="skills">
-        <dt>Backend</dt>
-        <dd><span class="core">Java 17/21, Kotlin, Spring Boot 3.x/4.x, Spring Security, JPA, QueryDSL</span><span class="also">, JOOQ, Node.js, NestJS, TypeScript, Prisma, Apache POI</span></dd>
-        <dt>Database</dt>
-        <dd><span class="core">MySQL, MariaDB, PostgreSQL</span><span class="also">, MongoDB (Time Series), Redis</span></dd>
-        <dt>Messaging</dt>
-        <dd><span class="also">RabbitMQ, Kafka, WebSocket (Socket.IO)</span></dd>
-        <dt>Infra &amp; DevOps</dt>
-        <dd><span class="core">AWS (EC2, ALB/ELB, S3, Elastic Beanstalk, Route53, ACM), GitHub Actions</span><span class="also">, Nginx (Blue/Green), Docker, Cloudflare</span></dd>
-        <dt>Frontend &amp; App</dt>
-        <dd><span class="also">React, React Native (Expo), TanStack React Query, Ant Design, React Flow</span></dd>
-      </dl>
-    </div>
-  </section>
+  <h2 id="skills">기술</h2>
+  <dl class="skills">
+    <dt>Backend</dt>
+    <dd>Java 17/21, Kotlin, Spring Boot 3.x/4.x, Spring Security, JPA, QueryDSL <span class="sub">· JOOQ, Node.js, NestJS, TypeScript, Prisma</span></dd>
+    <dt>Database</dt>
+    <dd>MySQL, MariaDB, PostgreSQL <span class="sub">· MongoDB (Time Series), Redis</span></dd>
+    <dt>Messaging</dt>
+    <dd>RabbitMQ, Kafka, WebSocket (Socket.IO)</dd>
+    <dt>Infra &amp; DevOps</dt>
+    <dd>AWS (EC2, ALB/ELB, S3, Elastic Beanstalk, Route53, ACM), GitHub Actions <span class="sub">· Nginx (Blue/Green), Docker, Cloudflare</span></dd>
+    <dt>Frontend &amp; App</dt>
+    <dd><span class="sub">React, React Native (Expo), TanStack React Query, Ant Design, React Flow</span></dd>
+  </dl>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p>함께 이야기하고 싶다면 <a href="mailto:akdl911215@naver.com">akdl911215@naver.com</a>으로 연락해 주세요.</p>
-    <p class="print-only">https://resume.quitmate.co.kr</p>
-  </div>
-</footer>
-
 <script>
-  // Pipeline: one load-time sequence, nodes light up in order.
+  // Highlight the current section in the side table of contents.
   (function () {
-    var items = document.querySelectorAll('#pipeline li');
-    var line = document.getElementById('pipeline');
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function light(i) {
-      items[i].classList.add('on');
-      line.style.setProperty('--fill', (i / (items.length - 1) * 100) + '%');
-    }
-    if (reduce) { items.forEach(function (_, i) { light(i); }); return; }
-    items.forEach(function (_, i) { setTimeout(function () { light(i); }, 300 + i * 380); });
-  })();
-
-  // Printing: open every detail first, restore afterwards.
-  (function () {
-    var opened = [];
-    window.addEventListener('beforeprint', function () {
-      opened = [];
-      document.querySelectorAll('details:not([open])').forEach(function (d) { d.open = true; opened.push(d); });
-    });
-    window.addEventListener('afterprint', function () {
-      opened.forEach(function (d) { d.open = false; });
-    });
+    var links = document.querySelectorAll('.toc a');
+    if (!('IntersectionObserver' in window) || !links.length) return;
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove('on'); });
+          map[e.target.id] && map[e.target.id].classList.add('on');
+        }
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    Object.keys(map).forEach(function (id) { var el = document.getElementById(id); el && io.observe(el); });
   })();
 </script>
 </body>
