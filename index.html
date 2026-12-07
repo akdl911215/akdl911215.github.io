@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이정현 · 백엔드 개발자</title>
-<meta name="description" content="문제 정의부터 서비스 출시와 운영까지 연결하는 백엔드 개발자 이정현의 이력서입니다.">
+<title>이정현 · 풀스택 개발자</title>
+<meta name="description" content="문제 정의부터 출시·운영까지 서비스를 끝까지 만드는 풀스택 개발자 이정현의 이력서입니다.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="이정현 · 백엔드 개발자">
-<meta property="og:description" content="레거시 정상화, 데이터 모델링, AWS 운영, 앱 출시까지 서비스 전체 라이프사이클을 경험한 백엔드 개발자">
+<meta property="og:title" content="이정현 · 풀스택 개발자">
+<meta property="og:description" content="백엔드 설계부터 웹·앱·어드민 화면, AWS 운영까지 서비스 전체를 만드는 풀스택 개발자">
 <meta property="og:url" content="https://resume.quitmate.co.kr/">
 <meta property="og:locale" content="ko_KR">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
@@ -150,11 +150,11 @@
 
 <main class="page">
   <h1>이정현</h1>
-  <p class="tagline">문제 정의부터 서비스 출시와 운영까지 연결하는 백엔드 개발자</p>
+  <p class="tagline">문제 정의부터 출시·운영까지 서비스를 끝까지 만드는 풀스택 개발자</p>
 
   <dl class="props">
     <dt><svg viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="9" rx="1.5"/><path d="M6 4V2.5h4V4"/></svg>직무</dt>
-    <dd>백엔드 개발자 (Java · Kotlin · Spring)</dd>
+    <dd>풀스택 개발자 (Backend 중심 · Frontend · Mobile)</dd>
     <dt><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg>경력</dt>
     <dd>2021.07 – 현재</dd>
     <dt><svg viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg>이메일</dt>
@@ -169,11 +169,11 @@
   <div class="callout" id="summary">
     <div class="icon" aria-hidden="true">💡</div>
     <div>
-      <p>레거시 시스템 정상화부터 데이터 모델링·마이그레이션, CI/CD와 AWS 운영 환경 구축까지 서비스의 전체 라이프사이클을 경험했습니다. 근본 원인을 찾고, 트레이드오프를 비교해 기술을 고르고, 운영 가능한 구조로 만들어 실데이터로 검증하는 방식으로 일합니다.</p>
+      <p>Spring·NestJS 백엔드 설계부터 React 웹·React Native 앱·어드민 화면, CI/CD와 AWS 운영까지 서비스를 처음부터 끝까지 직접 만들어 왔습니다. 근본 원인을 찾고, 트레이드오프를 비교해 기술을 고르고, 운영 가능한 구조로 만들어 실데이터로 검증하는 방식으로 일하며, 개발 과정에는 AI 코딩 에이전트를 적극적으로 활용합니다.</p>
       <ul>
         <li><strong>설계로 문제 없애기</strong> — 재고를 입출고 원장에서만 계산하도록 재설계해 수량 불일치를 구조적으로 없앴고, 설정형 워크플로 엔진(공동 설계)으로 자주 바뀌는 공정을 코드 수정 대신 설정으로 흡수했습니다.</li>
+        <li><strong>웹·앱·어드민까지 직접</strong> — 금연 앱 QuitMate의 백엔드·앱·어드민을 만들어 iOS·Android에 출시해 운영하고 있고, 재제조 MES에서는 초기 설계 이후 기능과 화면 개발을 주도하고 있습니다.</li>
         <li><strong>레거시 정상화</strong> — 6개월간 방치된 서비스를 단독 인수해 멀티모듈 분리, B2B 데이터 모델 재설계, 무중단 배포까지 마쳤습니다.</li>
-        <li><strong>출시와 실운영</strong> — 금연 앱 QuitMate를 iOS·Android에 출시하고, 푸시·배치 같은 운영 문제를 직접 해결하고 있습니다.</li>
       </ul>
     </div>
   </div>
@@ -194,104 +194,146 @@
     <li><strong>생산계획(일별) 설계·구현 (단독)</strong>
       <span class="how">사용자는 계획만 입력하고, 실적은 상태 전이 이력에서 자동 판정해 표시하도록 해 엑셀로 따로 관리하던 계획과 실적을 하나로 합쳤습니다. 재작업, 계획보다 먼저 진행된 공정 같은 예외의 표시 규칙도 정했습니다.</span></li>
     <li><strong>관리번호 채번과 도메인 규칙 강제</strong>
-      <span class="how">업무유형·사업장·날짜별 독립 순번과 접두 중복 검증으로 번호 충돌을 막고, 팔레트 적재 규칙과 바코드 재사용 거절을 서버에서 강제했습니다. 회수 입고 엑셀 일괄 등록, 고객 원본 양식 그대로의 PPT 보고서 출력(템플릿 치환 방식, 단독), 설정형(JSON) 모니터링 대시보드, 태블릿 QR 일괄 입출고도 구현했습니다.</span></li>
-    <li><strong>AI 코딩 에이전트 개발 환경 구축·운영</strong>
-      <span class="how"><code>AGENTS.md</code>, 규칙 파일, 작업 스킬을 직접 만들어 에이전트가 프로젝트 규칙과 절차를 따라 작업하도록 체계화하고, 프로젝트 진행에 맞춰 계속 갱신하고 있습니다. 고객 회의 내용은 결정 기록(187건)과 미결 질문 목록으로 관리해, 요구사항이 바뀌어도 근거를 추적할 수 있게 했습니다.</span></li>
+      <span class="how">업무유형·사업장·날짜별 독립 순번과 접두 중복 검증으로 번호 충돌을 막고, 팔레트 적재 규칙과 바코드 재사용 거절을 서버에서 강제했습니다. 회수 입고 엑셀 일괄 등록과 고객 원본 양식 그대로의 PPT 보고서 출력(템플릿 치환 방식, 단독)도 구현했습니다.</span></li>
+    <li><strong>프론트엔드 기반 정비와 현장 화면</strong>
+      <span class="how">React Flow(@xyflow) + dagre 흐름도 편집기를 함께 개발하고, UI 라이브러리를 MUI에서 Ant Design 6으로 옮기고 axios를 fetch 기반 공용 API 클라이언트로 통일했습니다. 화면 코드(청크) 로드에 실패하면 페이지가 백지가 되던 문제는 에러 경계로 해결했습니다. 설정(JSON)으로 집계 묶음을 바꾸는 공장 상시 모니터링 대시보드(재고·공정·실적·생산지표·완제 현황, Recharts), 태블릿 QR 카메라 스캔 일괄 입출고, 팔레트 단위 이동 화면을 만들었고, 일괄 상태 변경 시 충족되지 않은 조건만 골라 입력받는 화면 흐름을 구현했습니다.</span></li>
+    <li><strong>빌드·배포 구성</strong>
+      <span class="how">Gradle 빌드에 프론트엔드 빌드까지 묶어 백엔드와 화면을 단일 jar로 배포하도록 구성하고, 로컬은 H2, 운영은 PostgreSQL로 환경을 나눴습니다.</span></li>
+    <li><strong>요구사항 근거 관리와 개발 환경 정비</strong>
+      <span class="how">고객 회의 내용을 결정 기록(187건)과 미결 질문 목록으로 관리해 요구사항이 자주 바뀌어도 근거를 추적할 수 있게 했습니다. 프로젝트 규칙을 <code>AGENTS.md</code>·규칙 파일·스킬로 정리해 AI 코딩 에이전트와 함께 개발하고, 진행에 맞춰 계속 다듬고 있습니다.</span></li>
   </ul>
-  <p class="stack">기술 <span>Java 21, Spring Boot 4.1, Spring Data JPA, Spring Security (OAuth2), PostgreSQL, Apache POI, React 19, TypeScript, Ant Design 6, React Flow</span></p>
+  <p class="stack">기술 <span>Java 21, Spring Boot 4.1, Spring Data JPA, Spring Security (OAuth2), PostgreSQL, H2, Apache POI, Gradle (단일 jar 배포), React 19, TypeScript, Vite, Ant Design 6, React Flow (@xyflow) + dagre, Recharts</span></p>
 
   <h4>자사 배포 관리 플랫폼</h4>
   <p class="meta">2025.12 – 2026.09</p>
   <ul class="items">
     <li><strong>배포 관리 도메인 설계</strong>
-      <span class="how"><code>app_server</code>, <code>credential</code>, <code>deployment_config</code>, <code>deployment_mapping</code> 등 핵심 엔티티와 매핑 구조를 설계·구현했습니다.</span></li>
+      <span class="how">앱 서버(AWS 인스턴스와 비슷한 개념)를 기준으로 배포 대상을 관리하는 도메인을 설계하고, <code>app_server</code>, <code>credential</code>, <code>deployment_config</code>, <code>deployment_mapping</code> 등 핵심 엔티티와 매핑 구조를 구현했습니다.</span></li>
     <li><strong>SSH / WinRM 사전 서버 검증</strong>
       <span class="how">배포 단계에서야 접속·인증 오류가 드러나던 문제를 막으려고 서버 등록 단계의 사전 검증을 설계했습니다. SSH는 SSHJ, Apache MINA SSHD, JSch, <code>spring-integration-sftp</code>를 유지보수성·호환성·문서 품질·의존성 기준으로 비교해 <code>spring-integration-sftp</code>를 선정하고, Connection Check → Upload → Download → Command Execute 4단계로 실제 배포에 필요한 접근 권한을 검증했습니다. WinRM은 라이브러리 방식과 직접 구현 방식을 PoC로 비교한 뒤 도입했고, 같은 인증정보를 쓰는 서버는 중복 검증을 생략했습니다.</span></li>
     <li><strong>레거시 데이터 마이그레이션</strong>
-      <span class="how">Preview → 오류 결과 다운로드 → DB 적재의 3단계 프로세스로 잘못된 데이터가 운영 DB에 들어가는 것을 막았습니다.</span></li>
+      <span class="how">기존 버전 데이터를 신규 모델로 변환·적재하는 매핑과 유효성 검증 로직을 만들고, Preview → 오류 결과 다운로드 → DB 적재의 3단계 프로세스로 잘못된 데이터가 운영 DB에 들어가는 것을 막았습니다.</span></li>
     <li><strong>운영 감사·변경 이력 보고서</strong>
-      <span class="how">사용자·기간·변경 유형 기준으로 요약·상세 보고서를 나눠 장애와 변경 원인 추적을 빠르게 했습니다.</span></li>
+      <span class="how">주요 데이터 변경 이력을 사용자·기간·변경 유형 기준으로 조회·집계하는 보고서를 만들고, 개별 변경을 보는 상세 보고서와 전체 현황을 보는 요약 보고서를 나눠 장애와 변경 원인 추적을 빠르게 했습니다.</span></li>
   </ul>
 
   <h3>헬스포트</h3>
   <p class="meta"><b>백엔드 개발자</b> · 2025.01 – 2025.11<br>인수인계 문서와 인프라 정보 없이 6개월간 방치된 Kotlin 레거시 서비스를 단독 인수</p>
   <ul class="items">
     <li><strong>멀티모듈 정상화</strong>
-      <span class="how">루트 Gradle에 몰린 설정을 모듈별 <code>build.gradle</code>로 분리해 설정 충돌을 없애고 모듈별 독립 빌드·배포 환경을 만들었습니다. 기존 Kotlin + jOOQ 중심 구조는 유지하면서 신규 도메인은 Kotlin + JPA/JPQL로 분리·표준화해 기능별 변경 범위를 줄였습니다.</span></li>
+      <span class="how">인수인계 문서, 저장소 관리 체계, 인프라 정보가 없는 상태에서 코드·빌드·인프라 구조와 위험요소부터 파악했습니다. 루트 Gradle에 몰린 설정을 모듈별 <code>build.gradle</code>로 분리하고 의존 관계를 정리해 설정 충돌과 변경 영향 범위를 줄였고, 기존 Kotlin + jOOQ 중심 구조는 유지하면서 신규 도메인은 Kotlin + JPA/JPQL로 분리·표준화했습니다.</span></li>
     <li><strong>B2B 확장형 데이터 아키텍처</strong>
-      <span class="how">여러 제휴사가 같은 서비스를 쓰도록 도메인 중심 모델로 재설계하고, 제휴사별 데이터 책임을 분리해 신규 제휴사 온보딩 때 스키마를 고치지 않아도 되게 했습니다.</span></li>
-    <li><strong>AWS 무중단 배포 표준화</strong>
-      <span class="how">Elastic Beanstalk, ALB, EC2 다중 인스턴스에 Rolling Deployment를 적용하고 GitHub Actions CI/CD·헬스체크·롤백 절차를 표준화했습니다.</span></li>
+      <span class="how">여러 제휴사가 같은 서비스를 쓰도록 도메인 중심 모델로 재설계하고, 정규화·인덱싱 전략과 제휴사·도메인 간 데이터 책임 분리를 적용해 신규 제휴사 온보딩 때 기존 스키마를 고치지 않아도 되게 했습니다.</span></li>
+    <li><strong>AWS 운영·무중단 배포 표준화</strong>
+      <span class="how">Elastic Beanstalk, ALB, EC2 기반으로 다중 인스턴스와 예비 인스턴스를 두어 장애와 트래픽 증가에 대비하고, Rolling Deployment로 배포 중 다운타임을 없앴습니다. GitHub Actions CI/CD와 릴리스 브랜치 운영 방식, 헬스체크·롤백 절차를 표준화해 배포 실패와 장애 대응을 단순화했습니다.</span></li>
   </ul>
-  <p class="stack">기술 <span>Kotlin, Spring Boot, JPA, JOOQ, MariaDB, AWS (Elastic Beanstalk, ALB, EC2), GitHub Actions</span></p>
+  <p class="stack">기술 <span>Kotlin, Spring Boot, JPA, jOOQ, MariaDB, AWS (Elastic Beanstalk, ALB, EC2), GitHub Actions</span></p>
 
   <h3>브릿지</h3>
   <p class="meta"><b>백엔드 개발자</b> · 2024.06 – 2024.11<br>PHP 레거시 시스템의 Spring Boot 전환과 AWS 인프라 통합</p>
   <ul class="items">
     <li><strong>PHP → Spring Boot 점진적 전환</strong>
-      <span class="how">PHP 코드베이스를 Spring Boot + JPA로 재구성하고, 반복되던 분기·출력 로직을 Strategy/Factory 패턴으로 분리해 핵심 코드 수정 없이 기능을 추가할 수 있게 했습니다.</span></li>
+      <span class="how">PHP 코드베이스를 분석해 Spring Boot + JPA로 재구성하고, 반복되던 분기·출력 로직을 Strategy/Factory 패턴으로 분리해 핵심 코드 수정 없이 기능을 추가할 수 있게 했습니다. 기존 서비스의 버그 수정과 신규 기능 개발을 병행하며 점진적으로 전환했습니다.</span></li>
     <li><strong>AWS HTTPS 통합과 배포 자동화</strong>
-      <span class="how">수동 관리하던 DNS·SSL 인증서·인프라를 ELB, Route53, ACM, EC2로 통합하고 GitHub Actions 자동 배포를 구축했습니다. <a href="https://akdl911215.tistory.com/601">관련 글</a></span></li>
+      <span class="how">수동 관리하던 DNS·SSL 인증서·인프라를 ELB, Route53, ACM, EC2로 통합해 HTTPS 환경을 구성했습니다. 인프라 관리 일원화, 인증서 자동 갱신, 고가용성·확장성, DNS 안정성을 기준으로 AWS 구성을 택했고, GitHub Actions 자동 배포로 반복 배포 작업을 표준화했습니다. <a href="https://akdl911215.tistory.com/601">관련 글</a></span></li>
   </ul>
-  <p class="stack">기술 <span>Java, Spring Boot, JPA, MySQL, AWS (EC2, ELB, Route53, ACM), GitHub Actions</span></p>
+  <p class="stack">기술 <span>Java, Spring Boot, JPA, MySQL, AWS (EC2, ELB, Route53, ACM), Firebase, GitHub Actions, Jira, Confluence</span></p>
 
   <h3>팔팔즈</h3>
   <p class="meta"><b>백엔드 개발자</b> · 2022.11 – 2024.03<br>스포츠 방송 연동 실시간 게임·데이터 서비스</p>
   <ul class="items">
     <li><strong>도메인 분리와 실시간 파이프라인</strong>
-      <span class="how">웹·앱·어드민에 중복된 공통 기능을 도메인 서비스로 분리하고, 외부 스포츠 데이터를 RabbitMQ로 수집해 CRON 대신 WebSocket(Socket.IO) Push로 경기 이벤트를 즉시 반영했습니다.</span></li>
+      <span class="how">웹·앱·어드민에서 중복 개발하던 공통 기능을 도메인 단위 서비스로 분리해 기능별 변경·배포 범위를 나눴습니다. 외부 스포츠 데이터를 RabbitMQ로 비동기 수집하고, 정시 반영만 가능하던 CRON 방식을 WebSocket(Socket.IO) 실시간 Push로 바꿔 경기 이벤트를 클라이언트에 즉시 반영했습니다.</span></li>
     <li><strong>CI/CD 구축, 배포 시간 90% 이상 단축</strong>
-      <span class="how">수동 SCP 배포를 GitHub Actions + Self-hosted Runner + EC2로 전환해 약 10분 걸리던 배포를 1분 미만으로 줄였습니다. <a href="https://akdl911215.tistory.com/543">관련 글</a></span></li>
+      <span class="how">수동 SCP 배포를 GitHub Actions + Self-hosted Runner + EC2 자동 배포로 전환해, 지정 브랜치에 Push하면 빌드·배포가 자동 실행되게 했습니다. 약 10분 걸리던 배포를 1분 미만으로 줄였습니다. <a href="https://akdl911215.tistory.com/543">관련 글</a></span></li>
     <li><strong>로깅·코드 컨벤션 표준화</strong>
-      <span class="how">Winston 로그를 날짜·유형별로 분리하고 TypeScript 타입·네이밍 규칙을 정립했습니다.</span></li>
+      <span class="how">Winston 로그를 날짜·유형별로 분리해 운영 환경의 장애 추적성을 높이고, 반복 로직을 공통 모듈로 묶고 enum·interface·type·네이밍 규칙을 정리해 팀 코드 작성 방식을 표준화했습니다.</span></li>
   </ul>
-  <p class="stack">기술 <span>NestJS, TypeScript, PostgreSQL, Prisma, Redis, RabbitMQ, Socket.IO, Docker, AWS, GitHub Actions</span></p>
+  <p class="stack">기술 <span>NestJS, TypeScript, PostgreSQL, Prisma, Redis, RabbitMQ, Socket.IO, JWT, Docker, AWS (EC2), GitHub Actions (Self-hosted Runner), Jira</span></p>
 
   <h3>루나·클랜</h3>
-  <p class="meta"><b>백엔드 개발자</b> · 2021.07 – 2022.07<br>자사 주차장 솔루션 구축과 외부 기업 API 연동</p>
+  <p class="meta"><b>백엔드 개발자</b> · 2021.07 – 2022.07<br>Vue 프론트엔드 프로젝트, 자사 주차장 솔루션 구축, 외부 기업 API 연동</p>
   <ul class="items">
+    <li><strong>H사 Vue.js 프론트엔드 프로젝트</strong>
+      <span class="how">2021.07 – 2021.12 · 고객사 Vue.js 프로젝트의 프론트엔드 개발에 참여했습니다.</span></li>
     <li><strong>주차장 솔루션과 AI허브 주차장 시스템</strong>
-      <span class="how">입출차 관리, 정산, 관제 데이터 처리를 위한 백엔드 API와 데이터베이스를 설계·구축했습니다.</span></li>
+      <span class="how">2021.12 – 2022.07 · 자사 주차장 솔루션과 Y사 AI허브 주차장 시스템(2021.12 – 2022.03)에서 입출차 관리, 정산, 관제 데이터 처리를 위한 백엔드 API와 데이터베이스를 설계·구축했습니다.</span></li>
     <li><strong>외부 파트너사 연동 API</strong>
-      <span class="how">S사·C사·L사 등 이기종 시스템과의 REST API를 개발하고 Jenkins로 운영 배포했습니다.</span></li>
+      <span class="how">2022.04 – 2022.07 · S사·C사·L사 연동 프로젝트에서 이기종 시스템 간 데이터 송수신용 REST API를 개발하고 Jenkins로 운영 배포했습니다.</span></li>
   </ul>
-  <p class="stack">기술 <span>Node.js, Express, TypeScript, JavaScript, React, Vue.js, Jenkins</span></p>
+  <p class="stack">기술 <span>Node.js, Express, TypeScript, JavaScript, Vue.js, React, Redux, redux-saga, JWT, Jenkins</span></p>
 
   <h2 id="projects">사이드 프로젝트</h2>
 
   <h3>QuitMate — 금연 행동 개선 앱</h3>
   <p class="meta"><b>프로젝트 주도 · 기획 · 백엔드 · 앱 · 운영</b> · 2025.02 – 현재 · iOS · Android 출시, 운영 중<br>1인으로 시작해 디자인·프론트엔드·백엔드·기획 팀원과 협업하며 확장했고, 현재 4인 팀(데이터 마케팅, 기획, 개발, 본인)으로 운영하고 있습니다.</p>
-  <p class="links"><a href="https://www.quitmate.co.kr/">서비스 소개</a><a href="https://admin.quitmate.co.kr/">어드민 웹</a><a href="https://github.com/addiction1215/addiction">Backend</a><a href="https://github.com/addiction1215/addiction-front-app">App</a><a href="https://github.com/addiction1215/quitmate-admin-server">Admin Backend</a><a href="https://github.com/addiction1215/quitmate-admin-front">Admin Frontend</a></p>
+  <p class="links"><a href="https://www.quitmate.co.kr/">서비스 소개</a><a href="https://admin.quitmate.co.kr/">어드민 웹</a><a href="https://github.com/addiction1215/addiction">Backend</a><a href="https://github.com/addiction1215/addiction-front-app">App</a><a href="https://github.com/addiction1215/quitmate-admin-server">Admin Backend</a><a href="https://github.com/addiction1215/quitmate-admin-front">Admin Frontend</a><a href="https://www.figma.com/design/KhV2zYIui59tZv28Ry2XWv/ADDICTION?node-id=3-9&amp;t=HELfwoleLLeAqmQp-1">Figma</a></p>
   <p>흡연 욕구를 억지로 참게 하는 대신 기록·피드백·미션으로 금연 행동을 이끄는 서비스입니다.</p>
   <ul class="items">
     <li><strong>푸시 발송 Transactional Outbox 재설계</strong>
-      <span class="how">고정 시각 발송의 실패 유실과 다중 인스턴스 중복 발송을 막기 위해 <code>push_outbox</code> 기반 파이프라인을 만들었습니다. 유니크 키와 <code>INSERT IGNORE</code>로 발송 의도를 멱등하게 만들고, 조건부 <code>UPDATE</code> 선점으로 중복을 차단했으며, 지수 백오프(2ⁿ분, 최대 5회) 재시도와 멈춘 작업 자동 복구를 넣었습니다. <a href="https://akdl911215.tistory.com/635">관련 글</a></span></li>
+      <span class="how">단일 피드백 메시지를 아침·점심·저녁·심야 4개 슬롯과 사용자 상태에 따라 조합하는 방식으로 바꾸고, 상태·행동·신규 사용자용 문구 120종과 사용자별 발송 시각 API를 만들었습니다. "보낼 메시지를 정하는 과정"과 "실제 전송"을 <code>push_outbox</code> 테이블로 분리해, 고정 시각 발송의 실패 유실과 다중 인스턴스 중복 발송을 막았습니다. 유니크 키와 <code>INSERT IGNORE</code>로 발송 의도를 멱등하게 만들고, 조건부 <code>UPDATE</code> 선점으로 중복을 차단했으며, 지수 백오프(2ⁿ분, 최대 5회) 재시도와 멈춘 작업 자동 복구를 넣었습니다. <a href="https://akdl911215.tistory.com/635">관련 글</a></span></li>
     <li><strong>실시간 기록과 기간 통계의 저장소 분리</strong>
       <span class="how">당일 흡연 기록은 RDB에서 실시간으로 관리하고, 자정 배치로 MongoDB Time Series 일별 이력에 집계·이관하도록 저장 책임을 나눴습니다. 실시간 변경 로직이 단순해졌고, 주간·월간·6개월·연간 통계는 일별 이력과 당일 데이터를 결합해 조회합니다.</span></li>
+    <li><strong>기간별 통계와 챌린지·미션 기능</strong>
+      <span class="how">흡연량과 평균 금연 지속 시간을 기간별로 보여주는 통계 API와 화면을 만들고, 이전 기간 대비 증감과 변화율, 데이터가 부족한 상태를 따로 처리했습니다. 챌린지 참여 시 사용자별 챌린지·미션 이력을 만들어 진행·완료·포기 상태를 관리하고, 위치 인증·사진 업로드·참기 타이머 같은 미션 유형별 제출 흐름을 구현했습니다.</span></li>
     <li><strong>MySQL → MongoDB Time Series 이관 배치의 멱등성</strong>
       <span class="how">unique 인덱스와 upsert가 없는 Time Series 제약에서 재시도·Blue/Green 동시 실행 시 중복이 생기던 문제를 MySQL 날짜 락, 실데이터 우선 보존 규칙, 조회 시 단일 문서 선택으로 해결했습니다. 이관 누락 원인 5가지를 분석해 누락일 자동 보정(<code>CATCH_UP</code>) 구조도 설계했습니다.</span></li>
     <li><strong>인증·보안 정비</strong>
       <span class="how">Refresh Token Rotation과 앱의 401 single-flight 재발급 인터셉터를 구축하고, 동시 로그인 경합은 <code>device_id</code> 유니크 키 UPSERT로 막았습니다. 로그 민감정보 마스킹과 계정 존재 여부를 숨기는 비밀번호 재설정을 적용했습니다.</span></li>
     <li><strong>클라이언트 상태 동기화와 릴리스 장애 대응</strong>
-      <span class="how">React Query 낙관적 업데이트·롤백을 카운트와 캘린더 캐시에 함께 적용하고, Android R8 빌드 후 생긴 소셜 로그인 장애를 SDK별 <code>keep</code> 규칙과 Expo Config Plugin으로 해결했습니다.</span></li>
+      <span class="how">React Query 낙관적 업데이트·실패 시 롤백·Query Invalidation을 흡연 카운트와 월별 캘린더 캐시에 함께 적용해 즉각적인 화면 반응과 서버 데이터 정합성을 함께 지켰고, 중복 탭 방지와 5초 되돌리기 UX를 구현했습니다. Android 프로덕션 빌드(R8) 후 생긴 소셜 로그인 장애는 SDK별 <code>keep</code> 규칙과 Expo Config Plugin으로 해결했습니다.</span></li>
+    <li><strong>앱·어드민 화면과 운영 인프라</strong>
+      <span class="how">Expo(React Native)로 iOS·Android 앱을, React + Vite로 관리자 대시보드를 만들었습니다. 운영 DB와 배포를 직접 관리하며 AWS EC2·S3 위에서 Nginx Blue/Green 무중단 배포와 GitHub Actions CI/CD로 서비스를 운영하고 있습니다.</span></li>
     <li><strong>데이터 기반 제품 운영</strong>
-      <span class="how">북극성 지표(주간 금연 행동일 수)와 5대 제품 원칙으로 우선순위를 정하고, Jira 규칙과 주간 배포 사이클을 정착시켰습니다.</span></li>
+      <span class="how">북극성 지표(주간 금연 행동일 수)와 5대 제품 원칙으로 기능 우선순위를 정하고, Jira 업무 유형·레이블 규칙과 주간 배포 사이클을 정착시켰습니다. Figma·Confluence로 디자인·기획 팀원과 협업하고 있습니다.</span></li>
   </ul>
-  <p class="stack">기술 <span>Java 17, Spring Boot 3.4, JPA, QueryDSL, MySQL 8, MongoDB (Time Series), Expo (React Native), TypeScript, TanStack React Query, AWS EC2/S3, Nginx (Blue/Green), GitHub Actions</span></p>
+  <p class="stack">기술 <span>Java 17, Spring Boot 3.4, JPA, QueryDSL, MySQL 8, MongoDB (Time Series), Expo (React Native), React, Vite, TypeScript, TanStack React Query, AWS EC2/S3, Nginx (Blue/Green), GitHub Actions, Figma, Confluence, Jira</span></p>
 
   <h3>제이치스 — 커뮤니티·실시간 채팅 서비스</h3>
-  <p class="meta"><b>설계 · 개발 · 운영</b> · 2024.02 – 2025.11 · 단독 설계 후 팀 협업으로 확장</p>
+  <p class="meta"><b>기획 · 백엔드 · 프론트엔드 · 운영</b> · 2024.02 – 2025.11 · 단독으로 시작해 팀 협업으로 확장</p>
   <ul class="items">
     <li><strong>인프라 비용 절감</strong>
-      <span class="how">실시간 Top 10 집계를 Redis에서 PostgreSQL + Scheduled Job으로 옮기고 히스토리 테이블을 추가했습니다.</span></li>
+      <span class="how">실시간 Top 10 집계에 쓰던 Redis의 AWS 운영 비용이 커지자, 요구사항과 비용을 함께 따져 PostgreSQL + Scheduled Job 구조로 옮기고, 히스토리 테이블을 추가해 실시간 위주 구조를 데이터 보존과 이후 분석이 가능한 형태로 바꿨습니다.</span></li>
     <li><strong>제한된 EC2에서의 배포 안정화</strong>
       <span class="how">배포 때마다 CPU가 급증해 서비스가 느려지는 문제를, 초기 비용을 늘리지 않는 방향으로 해결했습니다. Swap과 Node.js Heap을 튜닝하고 파일 저장소를 S3로 분리해 단일 인스턴스를 안정화했습니다. <a href="https://akdl911215.tistory.com/610">관련 글</a></span></li>
-    <li><strong>운영·스테이징 분리와 보안</strong>
-      <span class="how">Route53·ACM·ALB HTTPS 환경에 Cloudflare를 적용하고 GCP에 Stage 환경을 따로 구성했습니다.</span></li>
+    <li><strong>운영·스테이징 분리와 배포 환경</strong>
+      <span class="how">Route53·ACM·Load Balancer 기반 HTTPS 환경에 Cloudflare CDN과 보안 기능을 적용해 외부 트래픽 처리와 운영 모니터링을 개선하고, GCP에 Stage 환경을 따로 구성해 Production 반영 전에 기능과 배포를 검증하게 했습니다. GitHub Actions CI/CD를 적용하고 Jira·Confluence·Figma로 개발·기획·디자인 협업을 운영했습니다.</span></li>
     <li><strong>실시간 채팅과 추천</strong>
-      <span class="how">Kafka + WebSocket 기반으로 1:1에서 다자간까지 확장 가능한 채팅 스키마를 설계하고, 태그 빈도·연관도 기반 게시글 추천을 구현했습니다.</span></li>
+      <span class="how">Kafka + WebSocket 기반으로 1:1에서 다자간까지 확장 가능한 채팅 스키마를 설계하고, 태그 빈도·연관도 기반 게시글 추천과 수락·거절 이력을 남기는 커뮤니티 초대 기능을 구현했습니다.</span></li>
+    <li><strong>웹·앱 프론트엔드</strong>
+      <span class="how">React(Redux Toolkit)로 웹을, React Native로 앱을 만들고, 웹 프론트엔드는 Vercel로 배포했습니다.</span></li>
   </ul>
-  <p class="stack">기술 <span>NestJS, TypeScript, Prisma, PostgreSQL, Kafka, WebSocket, React, React Native, AWS, GCP, Cloudflare, GitHub Actions</span></p>
+  <p class="stack">기술 <span>NestJS, TypeScript, Prisma, PostgreSQL, Kafka, WebSocket, JWT, React, Redux Toolkit, React Native, AWS (EC2, S3, ALB, Route53, ACM), GCP, Cloudflare, Vercel, GitHub Actions</span></p>
+
+  <h3>그 외 프로젝트</h3>
+
+  <h4>일상을 계획적으로 — 캘린더·할 일 관리 앱</h4>
+  <p class="meta">2023.05 – 2023.09 · 백엔드 · 팀 협업</p>
+  <p class="links"><a href="https://github.com/akdl911215/calendar-front">Frontend</a><a href="https://github.com/akdl911215/calendar-back">Backend</a><a href="https://github.com/users/akdl911215/projects/1/views/1">프로젝트 보드</a></p>
+  <ul class="items">
+    <li><strong>백엔드와 테스트</strong>
+      <span class="how">캘린더와 할 일 목록 백엔드를 개발하고 Jest 단위 테스트로 품질을 관리했습니다.</span></li>
+    <li><strong>협업 규칙과 CI/CD</strong>
+      <span class="how">Git 커밋·브랜치 규칙과 워크플로 전략을 정하고, 모든 기능을 코드 리뷰로 주고받았습니다. GitHub Actions와 Docker로 AWS 배포 파이프라인을 구축했습니다.</span></li>
+  </ul>
+  <p class="stack">기술 <span>NestJS, PostgreSQL, Prisma, React Native, JWT, Docker, AWS, GitHub Actions, Jest</span></p>
+
+  <h4>점심 메뉴 통계 서비스</h4>
+  <p class="meta">2023.11 – 2023.12 · 개인 프로젝트</p>
+  <ul class="items">
+    <li><strong>직접 구성한 서버와 배포</strong>
+      <span class="how">공유기 포트 포워딩으로 로컬 데스크톱의 데이터베이스에 데이터를 적재하며 내부·외부 IP 구조를 직접 다뤄 보고, React 프론트엔드는 Vercel로 배포했습니다.</span></li>
+  </ul>
+  <p class="stack">기술 <span>Node.js, Express, React, Vercel</span></p>
+
+  <h4>투자자 포트폴리오 관리</h4>
+  <p class="meta">2022.07 – 2022.11 · 개인 프로젝트</p>
+  <p class="links"><a href="https://github.com/akdl911215/LEEJungHyun-Project/tree/master/inpomation-app">GitHub</a></p>
+  <ul class="items">
+    <li><strong>외부 API 연동과 포트폴리오 기능</strong>
+      <span class="how">YouTube API로 관련 영상을 검색·조회하고, 공공데이터 API로 필요한 정보를 모아 보여주며, 포트폴리오 비중 관리 기능을 만들었습니다.</span></li>
+  </ul>
+  <p class="stack">기술 <span>Node.js, Express, React, Redux, redux-saga, JavaScript, MariaDB, JWT</span></p>
 
   <h2 id="design">설계 문서</h2>
 
@@ -316,9 +358,11 @@
     <dt>Messaging</dt>
     <dd>RabbitMQ, Kafka, WebSocket (Socket.IO)</dd>
     <dt>Infra &amp; DevOps</dt>
-    <dd>AWS (EC2, ALB/ELB, S3, Elastic Beanstalk, Route53, ACM), GitHub Actions <span class="sub">· Nginx (Blue/Green), Docker, Cloudflare</span></dd>
+    <dd>AWS (EC2, ALB/ELB, S3, Elastic Beanstalk, Route53, ACM), GitHub Actions, Nginx (Blue/Green), Docker <span class="sub">· Cloudflare, GCP, Vercel, Firebase, Jenkins</span></dd>
     <dt>Frontend &amp; App</dt>
-    <dd><span class="sub">React, React Native (Expo), TanStack React Query, Ant Design, React Flow</span></dd>
+    <dd>React, TypeScript, React Native (Expo), TanStack React Query, Vite <span class="sub">· Redux Toolkit, redux-saga, Ant Design, React Flow, Recharts, Vue.js</span></dd>
+    <dt>Tools</dt>
+    <dd>Git, Jira, Confluence, Figma, Jest, AI 코딩 에이전트</dd>
   </dl>
 </main>
 
