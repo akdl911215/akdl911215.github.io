@@ -218,32 +218,36 @@
   </ul>
 
   <h3>헬스포트</h3>
-  <p class="meta"><b>백엔드 개발자</b> · 2025.01 – 2025.11<br>인수인계 문서와 인프라 정보 없이 6개월간 방치된 Kotlin 레거시 서비스를 단독 인수</p>
+  <p class="meta"><b>백엔드 개발자</b> · 2025.01 – 2025.11<br>실제 약국들이 쓰는 약국 플랫폼 — 거래처가 약국에 서비스를 제공할 수 있게 돕는 B2B 웹 설계·개발, 6개월간 방치된 Kotlin 레거시 단독 인수·정상화</p>
   <ul class="items">
     <li><strong>멀티모듈 정상화</strong>
       <span class="how">인수인계 문서, 저장소 관리 체계, 인프라 정보가 없는 상태에서 코드·빌드·인프라 구조와 위험요소부터 파악했습니다. 루트 Gradle에 몰린 설정을 모듈별 <code>build.gradle</code>로 분리하고 의존 관계를 정리해 설정 충돌과 변경 영향 범위를 줄였고, 기존 Kotlin + jOOQ 중심 구조는 유지하면서 신규 도메인은 Kotlin + JPA/JPQL로 분리·표준화했습니다.</span></li>
     <li><strong>B2B 확장형 데이터 아키텍처</strong>
-      <span class="how">여러 제휴사가 같은 서비스를 쓰도록 도메인 중심 모델로 재설계하고, 정규화·인덱싱 전략과 제휴사·도메인 간 데이터 책임 분리를 적용해 신규 제휴사 온보딩 때 기존 스키마를 고치지 않아도 되게 했습니다.</span></li>
+      <span class="how">여러 거래처(제휴사)가 같은 플랫폼으로 약국에 서비스를 제공할 수 있도록 데이터 모델을 도메인 중심으로 재설계하고, 정규화·인덱싱 전략과 거래처·도메인 간 데이터 책임 분리를 적용해 신규 거래처가 붙어도 기존 스키마를 고치지 않아도 되게 했습니다.</span></li>
+    <li><strong>약국·거래처용 웹과 결제 기능</strong>
+      <span class="how">약국과 거래처가 사용하는 플랫폼 웹을 설계·개발하고, 플랫폼 거래에 필요한 결제 관련 기능을 구현했습니다.</span></li>
     <li><strong>AWS 운영·무중단 배포 표준화</strong>
       <span class="how">Elastic Beanstalk, ALB, EC2 기반으로 다중 인스턴스와 예비 인스턴스를 두어 장애와 트래픽 증가에 대비하고, Rolling Deployment로 배포 중 다운타임을 없앴습니다. GitHub Actions CI/CD와 릴리스 브랜치 운영 방식, 헬스체크·롤백 절차를 표준화해 배포 실패와 장애 대응을 단순화했습니다.</span></li>
   </ul>
   <p class="stack">기술 <span>Kotlin, Spring Boot, JPA, jOOQ, MariaDB, AWS (Elastic Beanstalk, ALB, EC2), GitHub Actions</span></p>
 
   <h3>브릿지</h3>
-  <p class="meta"><b>백엔드 개발자</b> · 2024.06 – 2024.11<br>PHP 레거시 시스템의 Spring Boot 전환과 AWS 인프라 통합</p>
+  <p class="meta"><b>백엔드 개발자</b> · 2024.06 – 2024.11<br>자사 제품과 판매자가 등록한 상품을 G마켓·쿠팡 등 오픈마켓에 올려주는 상품 연동 플랫폼 — PHP 레거시의 Spring Boot 전환과 AWS 인프라 통합</p>
   <ul class="items">
     <li><strong>PHP → Spring Boot 점진적 전환</strong>
-      <span class="how">PHP 코드베이스를 분석해 Spring Boot + JPA로 재구성하고, 반복되던 분기·출력 로직을 Strategy/Factory 패턴으로 분리해 핵심 코드 수정 없이 기능을 추가할 수 있게 했습니다. 기존 서비스의 버그 수정과 신규 기능 개발을 병행하며 점진적으로 전환했습니다.</span></li>
+      <span class="how">PHP 코드베이스를 분석해 Spring Boot + JPA로 재구성하고, 반복되던 분기·출력 로직을 Strategy/Factory 패턴으로 분리해 핵심 코드 수정 없이 기능을 추가할 수 있게 했습니다. 기존 서비스의 버그 수정과 신규 기능 개발을 병행하며 점진적으로 전환했고, Firebase로 알림 기능을 구현했습니다.</span></li>
     <li><strong>AWS HTTPS 통합과 배포 자동화</strong>
       <span class="how">수동 관리하던 DNS·SSL 인증서·인프라를 ELB, Route53, ACM, EC2로 통합해 HTTPS 환경을 구성했습니다. 인프라 관리 일원화, 인증서 자동 갱신, 고가용성·확장성, DNS 안정성을 기준으로 AWS 구성을 택했고, GitHub Actions 자동 배포로 반복 배포 작업을 표준화했습니다. <a href="https://akdl911215.tistory.com/601">관련 글</a></span></li>
   </ul>
   <p class="stack">기술 <span>Java, Spring Boot, JPA, MySQL, AWS (EC2, ELB, Route53, ACM), Firebase, GitHub Actions, Jira, Confluence</span></p>
 
   <h3>팔팔즈</h3>
-  <p class="meta"><b>백엔드 개발자</b> · 2022.11 – 2024.03<br>스포츠 방송 연동 실시간 게임·데이터 서비스</p>
+  <p class="meta"><b>백엔드 개발자</b> · 2022.11 – 2024.03<br>스포츠 방송과 연동해 시청자가 승부 예측, 사다리 게임 같은 미니게임에 참여하는 실시간 서비스</p>
   <ul class="items">
     <li><strong>도메인 분리와 실시간 파이프라인</strong>
       <span class="how">웹·앱·어드민에서 중복 개발하던 공통 기능을 도메인 단위 서비스로 분리해 기능별 변경·배포 범위를 나눴습니다. 외부 스포츠 데이터를 RabbitMQ로 비동기 수집하고, 정시 반영만 가능하던 CRON 방식을 WebSocket(Socket.IO) 실시간 Push로 바꿔 경기 이벤트를 클라이언트에 즉시 반영했습니다.</span></li>
+    <li><strong>Redis 캐시·중복 참여 방지와 개발 환경 통일</strong>
+      <span class="how">경기 정보·게임 현황처럼 반복 조회되는 데이터를 Redis에 캐싱하고 TTL로 갱신 주기를 관리해, 방송 중 트래픽이 몰릴 때 DB 조회를 줄였습니다. 사용자·게임 단위 키에 Redis <code>SET NX</code>와 만료 시간을 걸어 같은 게임에 중복으로 참여하거나 연속 요청이 들어오는 것을 막았고, PostgreSQL·Redis·RabbitMQ를 Docker Compose로 묶어 팀원 누구나 명령 한 번으로 같은 개발 환경을 띄울 수 있게 했습니다.</span></li>
     <li><strong>CI/CD 구축, 배포 시간 90% 이상 단축</strong>
       <span class="how">수동 SCP 배포를 GitHub Actions + Self-hosted Runner + EC2 자동 배포로 전환해, 지정 브랜치에 Push하면 빌드·배포가 자동 실행되게 했습니다. 약 10분 걸리던 배포를 1분 미만으로 줄였습니다. <a href="https://akdl911215.tistory.com/543">관련 글</a></span></li>
     <li><strong>로깅·코드 컨벤션 표준화</strong>
@@ -285,9 +289,9 @@
     <li><strong>앱·어드민 화면과 운영 인프라</strong>
       <span class="how">Expo(React Native)로 iOS·Android 앱을, React + Vite로 관리자 대시보드를 만들었습니다. 운영 DB와 배포를 직접 관리하며 AWS EC2·S3 위에서 Nginx Blue/Green 무중단 배포와 GitHub Actions CI/CD로 서비스를 운영하고 있습니다.</span></li>
     <li><strong>데이터 기반 제품 운영</strong>
-      <span class="how">북극성 지표(주간 금연 행동일 수)와 5대 제품 원칙으로 기능 우선순위를 정하고, Jira 업무 유형·레이블 규칙과 주간 배포 사이클을 정착시켰습니다. Figma·Confluence로 디자인·기획 팀원과 협업하고 있습니다.</span></li>
+      <span class="how">GA4 등 데이터 수집 도구로 DAU·WAU·MAU를 포함한 사용자 지표와 크래시 데이터를 추적하고, 북극성 지표(주간 금연 행동일 수)와 5대 제품 원칙으로 기능 우선순위를 정하고, Jira 업무 유형·레이블 규칙과 주간 배포 사이클을 정착시켰습니다. Figma·Confluence로 디자인·기획 팀원과 협업하고 있습니다.</span></li>
   </ul>
-  <p class="stack">기술 <span>Java 17, Spring Boot 3.4, JPA, QueryDSL, MySQL 8, MongoDB (Time Series), Expo (React Native), React, Vite, TypeScript, TanStack React Query, AWS EC2/S3, Nginx (Blue/Green), GitHub Actions, Figma, Confluence, Jira</span></p>
+  <p class="stack">기술 <span>Java 17, Spring Boot 3.4, JPA, QueryDSL, MySQL 8, MongoDB (Time Series), Expo (React Native), React, Vite, TypeScript, TanStack React Query, AWS EC2/S3, Nginx (Blue/Green), GitHub Actions, GA4, Figma, Confluence, Jira</span></p>
 
   <h3>제이치스 — 커뮤니티·실시간 채팅 서비스</h3>
   <p class="meta"><b>기획 · 백엔드 · 프론트엔드 · 운영</b> · 2024.02 – 2025.11 · 단독으로 시작해 팀 협업으로 확장</p>
