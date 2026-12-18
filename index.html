@@ -180,7 +180,7 @@
 
   <h2 id="experience">경력</h2>
 
-  <h3>커브 (CURVC)</h3>
+  <h3>커브</h3>
   <p class="meta"><b>백엔드 개발자</b> · 2025.12 – 현재<br>자사 플랫폼 설계·개발, 고객사 시스템과 Atlassian 애드온 개발</p>
 
   <h4>EV 배터리 재제조 공정·재고 관리 시스템 (MES / WMS)</h4>
@@ -271,7 +271,7 @@
 
   <h3>QuitMate — 금연 행동 개선 앱</h3>
   <p class="meta"><b>프로젝트 주도 · 기획 · 백엔드 · 앱 · 운영</b> · 2025.02 – 현재 · iOS · Android 출시, 운영 중<br>1인으로 시작해 디자인·프론트엔드·백엔드·기획 팀원과 협업하며 확장했고, 현재 4인 팀(데이터 마케팅, 기획, 개발, 본인)으로 운영하고 있습니다.</p>
-  <p class="links"><a href="https://www.quitmate.co.kr/">서비스 소개</a><a href="https://admin.quitmate.co.kr/">어드민 웹</a><a href="https://github.com/addiction1215/addiction">Backend</a><a href="https://github.com/addiction1215/addiction-front-app">App</a><a href="https://github.com/addiction1215/quitmate-admin-server">Admin Backend</a><a href="https://github.com/addiction1215/quitmate-admin-front">Admin Frontend</a><a href="https://www.figma.com/design/KhV2zYIui59tZv28Ry2XWv/ADDICTION?node-id=3-9&amp;t=HELfwoleLLeAqmQp-1">Figma</a></p>
+  <p class="links"><a href="https://www.quitmate.co.kr/">서비스 소개</a><a href="https://apps.apple.com/app/quitmate/id6758267611">App Store</a><a href="https://play.google.com/store/apps/details?id=com.addictionNative.app">Google Play</a><a href="https://news.quitmate.co.kr/">뉴스</a><a href="https://admin.quitmate.co.kr/">어드민 웹</a><a href="https://github.com/addiction1215/addiction">Backend</a><a href="https://github.com/addiction1215/addiction-front-app">App</a><a href="https://github.com/addiction1215/quitmate-admin-server">Admin Backend</a><a href="https://github.com/addiction1215/quitmate-admin-front">Admin Frontend</a><a href="https://www.figma.com/design/KhV2zYIui59tZv28Ry2XWv/ADDICTION?node-id=3-9&amp;t=HELfwoleLLeAqmQp-1">Figma</a></p>
   <p>흡연 욕구를 억지로 참게 하는 대신 기록·피드백·미션으로 금연 행동을 이끄는 서비스입니다.</p>
   <ul class="items">
     <li><strong>푸시 발송 Transactional Outbox 재설계</strong>
@@ -288,10 +288,12 @@
       <span class="how">React Query 낙관적 업데이트·실패 시 롤백·Query Invalidation을 흡연 카운트와 월별 캘린더 캐시에 함께 적용해 즉각적인 화면 반응과 서버 데이터 정합성을 함께 지켰고, 중복 탭 방지와 5초 되돌리기 UX를 구현했습니다. Android 프로덕션 빌드(R8) 후 생긴 소셜 로그인 장애는 SDK별 <code>keep</code> 규칙과 Expo Config Plugin으로 해결했습니다.</span></li>
     <li><strong>앱·어드민 화면과 운영 인프라</strong>
       <span class="how">Expo(React Native)로 iOS·Android 앱을, React + Vite로 관리자 대시보드를 만들었습니다. 운영 DB와 배포를 직접 관리하며 AWS EC2·S3 위에서 Nginx Blue/Green 무중단 배포와 GitHub Actions CI/CD로 서비스를 운영하고 있습니다.</span></li>
+    <li><strong>데일리 뉴스 자동 발행과 유입 측정</strong>
+      <span class="how">금연·건강, AI, 바이브 코딩 3개 분야의 RSS를 매일 아침 수집해 관련도 점수로 고르고, 같은 사건을 다룬 기사를 묶은 뒤 AI로 요약해 발행하는 뉴스 사이트(<a href="https://news.quitmate.co.kr/">news.quitmate.co.kr</a>)를 Astro 정적 사이트와 Cloudflare Workers로 만들었습니다. 발행 전 자동 검사를 두어 두 번 수정해도 통과하지 못하면 그날은 공개하지 않게 했고, GA4 커스텀 이벤트로 스토어 버튼 클릭, 원문 클릭, 기사 펼침을 나눠 기록해 뉴스에서 앱으로 이어지는 흐름을 측정합니다.</span></li>
     <li><strong>데이터 기반 제품 운영</strong>
       <span class="how">GA4 등 데이터 수집 도구로 DAU·WAU·MAU를 포함한 사용자 지표와 크래시 데이터를 추적하고, 북극성 지표(주간 금연 행동일 수)와 5대 제품 원칙으로 기능 우선순위를 정하고, Jira 업무 유형·레이블 규칙과 주간 배포 사이클을 정착시켰습니다. Figma·Confluence로 디자인·기획 팀원과 협업하고 있습니다.</span></li>
   </ul>
-  <p class="stack">기술 <span>Java 17, Spring Boot 3.4, JPA, QueryDSL, MySQL 8, MongoDB (Time Series), Expo (React Native), React, Vite, TypeScript, TanStack React Query, AWS EC2/S3, Nginx (Blue/Green), GitHub Actions, GA4, Figma, Confluence, Jira</span></p>
+  <p class="stack">기술 <span>Java 17, Spring Boot 3.4, JPA, QueryDSL, MySQL 8, MongoDB (Time Series), Expo (React Native), React, Vite, TypeScript, TanStack React Query, AWS EC2/S3, Nginx (Blue/Green), GitHub Actions, Astro, Cloudflare Workers, RSS, GA4, Figma, Confluence, Jira</span></p>
 
   <h3>제이치스 — 커뮤니티·실시간 채팅 서비스</h3>
   <p class="meta"><b>기획 · 백엔드 · 프론트엔드 · 운영</b> · 2024.02 – 2025.11 · 단독으로 시작해 팀 협업으로 확장</p>
