@@ -275,6 +275,8 @@
   <ul class="items">
     <li><strong>푸시 발송 Transactional Outbox 재설계</strong>
       <span class="how">단일 피드백 메시지를 아침·점심·저녁·심야 4개 슬롯과 사용자 상태에 따라 조합하는 방식으로 바꾸고, 상태·행동·신규 사용자용 문구 120종과 사용자별 발송 시각 API를 만들었습니다. "보낼 메시지를 정하는 과정"과 "실제 전송"을 <code>push_outbox</code> 테이블로 분리해, 고정 시각 발송의 실패 유실과 다중 인스턴스 중복 발송을 막았습니다. 유니크 키와 <code>INSERT IGNORE</code>로 발송 의도를 멱등하게 만들고, 조건부 <code>UPDATE</code> 선점으로 중복을 차단했으며, 지수 백오프(2ⁿ분, 최대 5회) 재시도와 멈춘 작업 자동 복구를 넣었습니다. <a href="https://akdl911215.tistory.com/635">관련 글</a></span></li>
+    <li><strong>푸시 발송 조회 버그 수정과 운영 구조 정비</strong>
+      <span class="how">5초마다 도는 푸시 발송기가 후보 전체를 메모리로 읽은 뒤 자르던 문제(Hibernate 컬렉션 fetch + 페이징)를 id 선조회 방식으로 바꿔 DB에서 limit이 걸리게 했고, 이 과정에서 같은 푸시가 한 기기에 여러 번 갈 수 있던 토큰 중복 문제를 찾아 막았습니다. 회원 전체를 읽던 배치 3곳을 필요한 만큼만 읽도록 정리하고, 안 쓰는 의존성을 제거해 운영 jar를 108.9MB에서 92.2MB로 줄였습니다. 스키마 변경은 티켓별 DDL과 운영 적용 기록으로 관리합니다.</span></li>
     <li><strong>실시간 기록과 기간 통계의 저장소 분리</strong>
       <span class="how">당일 흡연 기록은 RDB에서 실시간으로 관리하고, 자정 배치로 MongoDB Time Series 일별 이력에 집계·이관하도록 저장 책임을 나눴습니다. 실시간 변경 로직이 단순해졌고, 주간·월간·6개월·연간 통계는 일별 이력과 당일 데이터를 결합해 조회합니다.</span></li>
     <li><strong>기간별 통계와 챌린지·미션 기능</strong>
@@ -283,6 +285,8 @@
       <span class="how">unique 인덱스와 upsert가 없는 Time Series 제약에서 재시도·Blue/Green 동시 실행 시 중복이 생기던 문제를 MySQL 날짜 락, 실데이터 우선 보존 규칙, 조회 시 단일 문서 선택으로 해결했습니다. 이관 누락 원인 5가지를 분석해 누락일 자동 보정(<code>CATCH_UP</code>) 구조도 설계했습니다.</span></li>
     <li><strong>인증·보안 정비</strong>
       <span class="how">Refresh Token Rotation과 앱의 401 single-flight 재발급 인터셉터를 구축하고, 동시 로그인 경합은 <code>device_id</code> 유니크 키 UPSERT로 막았습니다. 로그 민감정보 마스킹과 계정 존재 여부를 숨기는 비밀번호 재설정을 적용했습니다.</span></li>
+    <li><strong>개인정보 보호 기준 정립과 운영 보안 정비</strong>
+      <span class="how">출시 후 서비스를 개인정보·보안 기준에 맞추는 작업을 결정하고 팀과 함께 반영했습니다. 위치정보는 이용에 동의한 회원의 것만 저장하고 기존에 쌓인 위치는 일괄 삭제하도록 했고, 탈퇴 회원 데이터 파기 배치와 약관 버전·개정 안내 확인 이력을 도입했습니다. 운영 환경의 Swagger와 로그인 없이 열리던 모니터링 경로를 닫고, JWT 비밀키를 환경 변수로 분리했습니다.</span></li>
     <li><strong>클라이언트 상태 동기화와 릴리스 장애 대응</strong>
       <span class="how">React Query 낙관적 업데이트·실패 시 롤백·Query Invalidation을 흡연 카운트와 월별 캘린더 캐시에 함께 적용해 즉각적인 화면 반응과 서버 데이터 정합성을 함께 지켰고, 중복 탭 방지와 5초 되돌리기 UX를 구현했습니다. Android 프로덕션 빌드(R8) 후 생긴 소셜 로그인 장애는 SDK별 <code>keep</code> 규칙과 Expo Config Plugin으로 해결했습니다.</span></li>
     <li><strong>앱·어드민 화면과 운영 인프라</strong>
