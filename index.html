@@ -316,6 +316,16 @@
 
   <h3>그 외 프로젝트</h3>
 
+  <h4>증권사 리포트 RAG 검색 도구</h4>
+  <p class="meta">2026.12 – 현재 · 개인 프로젝트</p>
+  <ul class="items">
+    <li><strong>프레임워크 없이 직접 구현한 검색 파이프라인</strong>
+      <span class="how">리포트 PDF에서 본문과 표를 나눠 추출하고, 소제목 단위로 청킹해 bge-m3로 로컬 임베딩한 뒤 pgvector(HNSW)에 적재했습니다. 종목·기간으로 먼저 거른 뒤 벡터 검색하고, 결과마다 증권사·발행일·페이지 출처를 붙입니다.</span></li>
+    <li><strong>MCP 서버와 검색 평가</strong>
+      <span class="how">검색·목록·조회 도구를 MCP 서버로 제공해 AI 클라이언트가 출처와 함께 답하게 했습니다. 질문 25개로 상위 5건 적중률(96%)과 MRR(0.887)을 측정하고, 설정을 바꿀 때마다 결과를 누적해 비교할 수 있게 했습니다.</span></li>
+  </ul>
+  <p class="stack">기술 <span>Python, PyMuPDF, sentence-transformers (bge-m3), Supabase (PostgreSQL + pgvector), MCP</span></p>
+
   <h4>일상을 계획적으로 — 캘린더·할 일 관리 앱</h4>
   <p class="meta">2023.05 – 2023.09 · 백엔드 · 팀 협업</p>
   <p class="links"><a href="https://github.com/akdl911215/calendar-front">Frontend</a><a href="https://github.com/akdl911215/calendar-back">Backend</a><a href="https://github.com/users/akdl911215/projects/1/views/1">프로젝트 보드</a></p>
